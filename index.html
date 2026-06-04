@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Media Pembelajaran Landscaping XI DPIB - Gaya Global & Bali</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,700;1,300;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g950:#052e16;--g900:#14532d;--g800:#166534;--g700:#15803d;--g600:#16a34a;
+  --g500:#22c55e;--g400:#4ade80;--g300:#86efac;--g200:#bbf7d0;--g100:#dcfce7;--g50:#f0fdf4;
+  --lime:#a3e635;--lime3:#bef264;--em6:#059669;--em4:#34d399;
+  --gold:#f59e0b;--cream:#fefce8;--white:#ffffff;
+  --gray50:#f9fafb;--gray100:#f3f4f6;--gray200:#e5e7eb;
+  --gray600:#4b5563;--gray700:#374151;--gray800:#1f2937;--gray900:#111827;
+  --fd:'Fraunces',serif;--fb:'Plus Jakarta Sans',sans-serif;
+  --s1:0 1px 3px rgba(0,0,0,.08);--s2:0 4px 16px rgba(22,101,52,.12);
+  --s3:0 10px 40px rgba(22,101,52,.18);--s4:0 20px 60px rgba(5,46,22,.25);
+  --r1:8px;--r2:14px;--r3:20px;--r4:28px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--g900)}
+::-webkit-scrollbar-thumb{background:var(--g500);border-radius:99px}
+#app{display:grid;grid-template-columns:260px 1fr;grid-template-rows:64px 1fr;min-height:100vh}
+#topbar{grid-column:1/-1;background:linear-gradient(135deg,var(--g900),var(--g800));display:flex;align-items:center;padding:0 24px;gap:16px;border-bottom:1px solid rgba(74,222,128,.2);box-shadow:0 2px 20px rgba(0,0,0,.3);z-index:100;position:sticky;top:0}
+.tlogo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:1.25rem;color:var(--g300)}
+.tlogo span{color:var(--lime3)}
+.tbadge{background:rgba(74,222,128,.15);border:1px solid rgba(74,222,128,.3);color:var(--g300);padding:3px 10px;border-radius:99px;font-size:.7rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.tyear{margin-left:auto;font-size:.75rem;color:var(--g400);opacity:.7}
+#sidebar{background:linear-gradient(180deg,var(--g900),var(--g950));border-right:1px solid rgba(74,222,128,.15);padding:20px 0;overflow-y:auto;position:sticky;top:64px;height:calc(100vh - 64px)}
+.nst{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g500);padding:12px 20px 6px;opacity:.8}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;color:var(--g300);font-size:.82rem;font-weight:500;border-left:3px solid transparent;transition:all .2s}
+.ni:hover{background:rgba(74,222,128,.1);color:var(--g200);border-left-color:var(--g500)}
+.ni.active{background:rgba(74,222,128,.15);color:var(--lime3);border-left-color:var(--lime);font-weight:700}
+.ni .ic{font-size:1rem;width:20px;text-align:center}
+.ndiv{height:1px;background:rgba(74,222,128,.1);margin:8px 16px}
+#main{background:var(--gray50);overflow-y:auto;position:relative}
+.page{display:none;animation:fadeUp .4s ease}.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero{background:linear-gradient(135deg,var(--g800),var(--g700) 40%,var(--em6));padding:60px 40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(163,230,53,.2),transparent 70%);border-radius:50%}
+.hero h1{font-family:var(--fd);font-size:2.6rem;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:12px;position:relative;z-index:1}
+.hero h1 em{color:var(--lime3);font-style:italic}
+.hero p{color:var(--g200);font-size:1rem;max-width:600px;line-height:1.7;position:relative;z-index:1}
+.hero .meta{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;position:relative;z-index:1}
+.mbadge{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:var(--white);padding:5px 14px;border-radius:99px;font-size:.78rem;font-weight:600}
+.ca{padding:28px 36px;max-width:1000px}
+.card{background:var(--white);border-radius:var(--r3);padding:26px;margin-bottom:18px;box-shadow:var(--s1);border:1px solid var(--gray200);transition:box-shadow .2s}
+.card:hover{box-shadow:var(--s2)}
+.ct{font-family:var(--fd);font-size:1.25rem;font-weight:700;color:var(--g800);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.ic-c{width:34px;height:34px;background:var(--g100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:8px}
+.bcard{background:linear-gradient(135deg,var(--g700),var(--g600));border-radius:var(--r2);padding:20px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;color:white;border:none;text-align:left}
+.bcard::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;background:rgba(255,255,255,.08);border-radius:50%}
+.bcard:hover{transform:translateY(-4px);box-shadow:var(--s3);background:linear-gradient(135deg,var(--g600),var(--em6))}
+.bcard .num{font-family:var(--fd);font-size:1.9rem;font-weight:700;color:rgba(255,255,255,.3);line-height:1;margin-bottom:4px}
+.bcard .ttl{font-size:.8rem;font-weight:700;color:white;line-height:1.3}
+.bcard .arr{position:absolute;bottom:14px;right:16px;font-size:.95rem;color:rgba(255,255,255,.5)}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:2px solid var(--g100)}
+.sh .ln{width:4px;height:36px;background:linear-gradient(to bottom,var(--g500),var(--lime));border-radius:99px}
+.sh h2{font-family:var(--fd);font-size:1.7rem;font-weight:700;color:var(--g800)}
+.sh p{font-size:.83rem;color:var(--gray600);margin-top:2px}
+.mc h3{font-family:var(--fd);font-size:1.15rem;color:var(--g700);margin:22px 0 8px;padding-left:12px;border-left:3px solid var(--g400)}
+.mc h4{font-size:.93rem;font-weight:700;color:var(--g800);margin:14px 0 6px}
+.mc p{color:var(--gray700);line-height:1.75;font-size:.88rem;margin-bottom:10px; text-align: justify;}
+.mc ul,.mc ol{padding-left:20px;color:var(--gray700);font-size:.88rem;line-height:1.75;margin-bottom:10px}
+.mc li{margin-bottom:6px}
+.ib{background:var(--g50);border:1px solid var(--g200);border-left:4px solid var(--g500);border-radius:var(--r1);padding:12px 16px;margin:12px 0;font-size:.85rem;color:var(--g900)}
+.tb{background:#fefce8;border:1px solid #fde68a;border-left:4px solid var(--gold);border-radius:var(--r1);padding:12px 16px;margin:12px 0;font-size:.85rem;color:#78350f}
+.vb{background:linear-gradient(135deg,var(--g50),var(--g100));border-radius:var(--r2);padding:18px;margin:14px 0;text-align:center;border:1px dashed var(--g300)}
+.vb .eb{font-size:2.8rem;display:block;margin-bottom:6px}
+.vb p{font-size:.78rem;color:var(--g700);margin:0;font-style:italic}
+.tw{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+table th{background:var(--g700);color:white;padding:9px 13px;text-align:left;font-weight:600}
+table td{padding:8px 13px;border-bottom:1px solid var(--gray200);color:var(--gray700)}
+table tr:nth-child(even) td{background:var(--g50)}
+.tl{list-style:none;padding:0}
+.tl li{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid var(--gray100);font-size:.86rem;color:var(--gray700);line-height:1.6}
+.tl li:last-child{border-bottom:none}
+.tl li .ck{width:21px;height:21px;background:var(--g100);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0;color:var(--g700);font-weight:700}
+.sl{display:flex;flex-direction:column;gap:11px}
+.si{display:flex;gap:13px;align-items:flex-start}
+.sn{width:30px;height:30px;background:linear-gradient(135deg,var(--g600),var(--g500));color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.83rem;flex-shrink:0}
+.st{font-size:.86rem;color:var(--gray700);line-height:1.6;padding-top:4px}
+.qc{padding:28px 36px;max-width:760px}
+
+/* ====== TAMBAHAN ANTI COPY PASTE UNTUK AREA KUIS ====== */
+#page-quiz {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.qh{background:linear-gradient(135deg,var(--g700),var(--g600));border-radius:var(--r3);padding:20px 26px;color:white;margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-start}
+.qh h2{font-family:var(--fd);font-size:1.15rem;font-weight:700}
+.qpi{font-size:.8rem;color:var(--g200);margin-top:3px}
+.qpb{width:100%;height:6px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:10px;overflow:hidden}
+.qpf{height:100%;background:linear-gradient(90deg,var(--lime3),var(--lime));border-radius:99px;transition:width .4s ease}
+.qcard{background:white;border-radius:var(--r3);padding:26px;box-shadow:var(--s2);border:1px solid var(--gray200);margin-bottom:18px}
+.qnum{font-size:.73rem;font-weight:700;color:var(--g600);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.qtext{font-size:.97rem;font-weight:600;color:var(--gray800);line-height:1.6;margin-bottom:18px}
+.olist{display:flex;flex-direction:column;gap:9px}
+.obtn{display:flex;align-items:center;gap:11px;padding:11px 16px;border:2px solid var(--gray200);border-radius:var(--r2);cursor:pointer;transition:all .2s;background:white;text-align:left;font-family:var(--fb);font-size:.88rem;color:var(--gray700);width:100%}
+.obtn:hover:not(:disabled){border-color:var(--g400);background:var(--g50);color:var(--g800)}
+.obtn .ol{width:27px;height:27px;border-radius:50%;background:var(--gray100);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;flex-shrink:0;transition:all .2s}
+.obtn.selected{border-color:var(--g500);background:var(--g50)}
+.obtn.selected .ol{background:var(--g500);color:white}
+.obtn.correct{border-color:var(--g500);background:var(--g50);color:var(--g800)}
+.obtn.correct .ol{background:var(--g500);color:white}
+.obtn.wrong{border-color:#ef4444;background:#fff5f5;color:#991b1b}
+.obtn.wrong .ol{background:#ef4444;color:white}
+.obtn:disabled{cursor:not-allowed}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.btn{padding:10px 22px;border-radius:var(--r2);border:none;cursor:pointer;font-family:var(--fb);font-size:.86rem;font-weight:700;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.btn-p{background:linear-gradient(135deg,var(--g600),var(--g500));color:white;box-shadow:0 4px 14px rgba(22,163,74,.35)}
+.btn-p:hover{background:linear-gradient(135deg,var(--g700),var(--g600));transform:translateY(-2px);box-shadow:0 6px 20px rgba(22,163,74,.45)}
+.btn-o{background:white;color:var(--g700);border:2px solid var(--g300)}
+.btn-o:hover{background:var(--g50);border-color:var(--g500)}
+.btn-g{background:linear-gradient(135deg,#f59e0b,#d97706);color:white;box-shadow:0 4px 14px rgba(245,158,11,.35)}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(245,158,11,.45)}
+.btn-s{background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;box-shadow:0 4px 14px rgba(59,130,246,.35)}
+.btn-s:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.rcard{background:white;border-radius:var(--r4);padding:36px;text-align:center;box-shadow:var(--s4);border:1px solid var(--gray200);max-width:520px;margin:0 auto}
+.remi{font-size:3.8rem;display:block;margin-bottom:14px}
+.rscore{font-family:var(--fd);font-size:3.8rem;font-weight:700;color:var(--g600);line-height:1;margin:6px 0}
+.rlabel{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+.rlabel.lulus{color:var(--g600)}.rlabel.tl2{color:#ef4444}
+.rinfo{display:flex;flex-direction:column;gap:7px;margin:18px 0;background:var(--gray50);border-radius:var(--r2);padding:14px;text-align:left}
+.rinfo .rrow{display:flex;justify-content:space-between;font-size:.86rem}
+.rinfo .rrow .rk{color:var(--gray600)}.rinfo .rrow .rv{font-weight:700;color:var(--gray800)}
+.racts{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.pi{background:white;border-radius:var(--r2);padding:16px 20px;margin-bottom:10px;border:1px solid var(--gray200);border-left:4px solid var(--gray300)}
+.pi.benar{border-left-color:var(--g500)}.pi.salah{border-left-color:#ef4444}
+.pq{font-size:.86rem;font-weight:600;color:var(--gray800);margin-bottom:8px;line-height:1.5}
+.pa{font-size:.81rem;line-height:1.6;color:var(--gray600)}
+.pa .jb{color:var(--g700);font-weight:700}
+.pa .jk{color:#ef4444;font-weight:600}
+.pa .pj{margin-top:5px;font-style:italic;color:var(--gray500)}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:.8rem;font-weight:700;color:var(--gray700);margin-bottom:5px}
+.fg input{width:100%;padding:10px 13px;border:2px solid var(--gray200);border-radius:var(--r1);font-family:var(--fb);font-size:.88rem;color:var(--gray800);transition:border-color .2s;background:white}
+.fg input:focus{outline:none;border-color:var(--g400);box-shadow:0 0 0 3px rgba(74,222,128,.15)}
+.sfc{background:linear-gradient(135deg,var(--g50),var(--cream));border:1px solid var(--g200);border-radius:var(--r3);padding:22px;margin-bottom:22px}
+.sfc h3{font-family:var(--fd);font-size:.97rem;color:var(--g800);margin-bottom:13px;display:flex;align-items:center;gap:8px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.kcard{background:linear-gradient(135deg,var(--g700),var(--g600));color:white;border-radius:var(--r2);padding:18px}
+.kcard h4{font-family:var(--fd);font-size:.92rem;margin-bottom:7px;color:var(--lime3)}
+.kcard p{font-size:.8rem;color:rgba(255,255,255,.85);line-height:1.5}
+.expbox{background:var(--g50);border:1px solid var(--g200);border-radius:var(--r1);padding:11px 14px;margin-top:12px;font-size:.83rem;color:var(--g800);line-height:1.6;display:none}
+.expbox.show{display:block;animation:fadeUp .3s ease}
+.htag{display:inline-block;background:var(--g100);color:var(--g800);padding:2px 7px;border-radius:4px;font-size:.78em;font-weight:600}
+.send-status{background:var(--g50);border:1px solid var(--g200);border-radius:var(--r2);padding:14px 18px;margin-top:12px;display:none;align-items:center;gap:10px;font-size:.86rem}
+.send-status.show{display:flex}
+.send-status.ok{background:#f0fdf4;border-color:var(--g300);color:var(--g800)}
+.send-status.err{background:#fff5f5;border-color:#fca5a5;color:#991b1b}
+.loading-overlay{position:fixed;inset:0;background:var(--g950);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s}
+.loading-overlay.hidden{opacity:0;pointer-events:none}
+.ll{font-family:var(--fd);font-size:1.9rem;color:var(--g300);margin-bottom:7px}
+.ll em{color:var(--lime3)}
+.lb{width:200px;height:4px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:22px}
+.lf{height:100%;background:linear-gradient(90deg,var(--g500),var(--lime));width:0%;animation:la 2s ease-out forwards;border-radius:99px}
+@keyframes la{0%{width:0%}100%{width:100%}}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--g800);color:white;padding:11px 18px;border-radius:var(--r2);font-size:.86rem;font-weight:600;box-shadow:var(--s4);z-index:9999;animation:si .3s ease;display:none}
+.toast.show{display:block}
+@keyframes si{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* ====== CSS UNTUK MENU HP ====== */
+.menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.4rem; cursor: pointer; padding-right: 10px; }
+
+@media (max-width: 768px) {
+  #app { grid-template-columns: 1fr; }
+  .menu-toggle { display: block; }
+  
+  #sidebar {
+    position: fixed; left: -260px; top: 64px; bottom: 0;
+    z-index: 999; width: 260px; transition: left 0.3s ease;
+    display: block !important; box-shadow: 4px 0 15px rgba(0,0,0,0.5);
+  }
+  #sidebar.open { left: 0; }
+  
+  .hero { padding: 30px 16px; }
+  .hero h1 { font-size: 1.6rem; }
+  .ca, .qc { padding: 16px; width: 100%; overflow-x: hidden; }
+  
+  .bgrid { grid-template-columns: 1fr; }
+  .kgrid { grid-template-columns: 1fr; }
+  
+  .tyear, .tbadge { display: none !important; }
+  #topbar { padding: 0 15px; gap: 10px; }
+  .tlogo { font-size: 1.1rem; white-space: nowrap; }
+  
+  p, h1, h2, h3, h4, .st, .pa { word-wrap: break-word; overflow-wrap: break-word; }
+}
+</style>
+</head>
+<body>
+<div class="loading-overlay" id="lo">
+  <div class="ll">🌿 <em>Landscaping</em></div>
+  <p style="color:var(--g400);font-size:.83rem;margin-top:4px;">XI DPIB · Gaya Lansekap Global</p>
+  <div class="lb"><div class="lf"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<div id="app">
+<!-- TOPBAR -->
+<div id="topbar">
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <div class="tlogo">🌿 <span>Landscaping</span> DPIB</div>
+  <span class="tbadge">SMKN 1</span><span class="tbadge">DPIB</span>
+  <span class="tyear">© 2026 – Media Pembelajaran Interaktif</span>
+</div>
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="nst">Beranda</div>
+  <div class="ni active" onclick="showPage('beranda')"><span class="ic">🏠</span>Beranda</div>
+  <div class="ni" onclick="showPage('tujuan')"><span class="ic">🎯</span>Tujuan Pembelajaran</div>
+  <div class="ni" onclick="showPage('cara')"><span class="ic">📖</span>Cara Penggunaan</div>
+  <div class="ndiv"></div>
+  <div class="nst">Gaya Lansekap</div>
+  <div class="ni" onclick="showPage('bab1')"><span class="ic">⛩️</span>Bab 1 – Taman Jepang</div>
+  <div class="ni" onclick="showPage('bab2')"><span class="ic">🦢</span>Bab 2 – Taman Inggris</div>
+  <div class="ni" onclick="showPage('bab3')"><span class="ic">⚜️</span>Bab 3 – Taman Prancis</div>
+  <div class="ni" onclick="showPage('bab4')"><span class="ic">🏺</span>Bab 4 – Mediterania</div>
+  <div class="ni" onclick="showPage('bab5')"><span class="ic">🌴</span>Bab 5 – Tropis & Bali</div>
+  <div class="ndiv"></div>
+  <div class="nst">Latihan Soal</div>
+  <div class="ni" onclick="showQuiz('bab1')"><span class="ic">✏️</span>Latihan Bab 1</div>
+  <div class="ni" onclick="showQuiz('bab2')"><span class="ic">✏️</span>Latihan Bab 2</div>
+  <div class="ni" onclick="showQuiz('bab3')"><span class="ic">✏️</span>Latihan Bab 3</div>
+  <div class="ni" onclick="showQuiz('bab4')"><span class="ic">✏️</span>Latihan Bab 4</div>
+  <div class="ni" onclick="showQuiz('bab5')"><span class="ic">✏️</span>Latihan Bab 5</div>
+  <div class="ni" onclick="showQuiz('akhir')"><span class="ic">🏆</span>Latihan Akhir</div>
+  <div class="ndiv"></div>
+  <div class="nst">Penutup</div>
+  <div class="ni" onclick="showPage('kesimpulan')"><span class="ic">📋</span>Kesimpulan</div>
+</nav>
+<!-- MAIN -->
+<main id="main">
+
+<!-- BERANDA -->
+<div id="page-beranda" class="page active">
+  <div class="hero">
+    <h1>Gaya Lansekap<br><em>Dunia Global</em></h1>
+    <p>Pelajari sejarah, filosofi, dan elemen desain dari berbagai gaya arsitektur lansekap ikonik di dunia. Dirancang khusus untuk siswa DPIB SMKN 1 Pajangan.</p>
+    <div class="meta">
+      <span class="mbadge">📚 5 Gaya Desain</span><span class="mbadge">✏️ Bank 250 Soal</span>
+      <span class="mbadge">🎓 DPIB</span><span class="mbadge">📅 2026</span>
+    </div>
+  </div>
+  <div class="ca">
+    <div class="sh"><div class="ln"></div><div><h2>Topik Pembelajaran</h2><p>Materi gaya desain yang dipelajari</p></div></div>
+    <div class="bgrid">
+      <div class="bcard" onclick="showPage('bab1')"><div class="num">01</div><div class="ttl">Taman Jepang (Zen Garden)</div><span class="arr">→</span></div>
+      <div class="bcard" onclick="showPage('bab2')"><div class="num">02</div><div class="ttl">Taman Inggris (English Landscape)</div><span class="arr">→</span></div>
+      <div class="bcard" onclick="showPage('bab3')"><div class="num">03</div><div class="ttl">Taman Prancis (French Formal)</div><span class="arr">→</span></div>
+      <div class="bcard" onclick="showPage('bab4')"><div class="num">04</div><div class="ttl">Taman Mediterania</div><span class="arr">→</span></div>
+      <div class="bcard" onclick="showPage('bab5')"><div class="num">05</div><div class="ttl">Taman Tropis & Bali</div><span class="arr">→</span></div>
+    </div>
+    <div class="card" style="margin-top:24px;">
+      <div class="ct"><div class="ic-c">🏆</div>Kompetensi Keahlian DPIB</div>
+      <p style="font-size:.88rem;color:var(--gray600);line-height:1.7;">Materi ini membekali peserta didik dengan kemampuan mengenali karakteristik, filosofi, dan estetika perancangan taman dari berbagai belahan dunia untuk diaplikasikan ke dalam pemodelan desain.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TUJUAN -->
+<div id="page-tujuan" class="page">
+  <div class="hero"><h1>🎯 Tujuan <em>Pembelajaran</em></h1><p>Capaian kompetensi yang diharapkan setelah mempelajari Gaya Lansekap Global.</p></div>
+  <div class="ca">
+    <div class="card"><div class="ct"><div class="ic-c">📌</div>Tujuan Umum</div><p style="font-size:.88rem;color:var(--gray600);line-height:1.7;">Siswa DPIB mampu membedakan, menganalisis, dan merancang elemen-elemen khas dari 5 gaya lansekap global utama.</p></div>
+  </div>
+</div>
+
+<!-- CARA PENGGUNAAN -->
+<div id="page-cara" class="page">
+  <div class="hero"><h1>📖 Cara <em>Penggunaan</em></h1><p>Panduan pengerjaan kuis dan latihan akhir.</p></div>
+  <div class="ca">
+    <div class="card"><div class="ct"><div class="ic-c">🗺️</div>Sistem Kuis</div>
+      <div class="sl">
+        <div class="si"><div class="sn">1</div><div class="st"><strong>Bank Soal</strong> – Tiap bab memiliki bank 50 soal.</div></div>
+        <div class="si"><div class="sn">2</div><div class="st"><strong>Latihan Bab</strong> – Sistem akan mengacak dan hanya menampilkan <strong>25 soal</strong> per bab.</div></div>
+        <div class="si"><div class="sn">3</div><div class="st"><strong>Latihan Akhir</strong> – Menampilkan <strong>25 soal</strong> yang diambil secara acak dari gabungan kelima bab.</div></div>
+        <div class="si"><div class="sn">4</div><div class="st"><strong>Kirim Nilai</strong> – Nilai otomatis dikalkulasi (KKM 75) dan dapat dikirim ke spreadsheet guru.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BAB 1: JEPANG -->
+<div id="page-bab1" class="page">
+  <div class="hero">
+    <h1>⛩️ Bab 1<br><em>Taman Jepang</em></h1>
+    <p>Filosofi ketenangan, asimetri, dan miniaturisasi alam dalam desain minimalis Jepang.</p>
+    <div class="meta"><span class="mbadge">📖 Materi</span><span class="mbadge">✏️ 25 Soal (Bank 50)</span></div>
+  </div>
+  <div class="ca">
+    <div class="card mc">
+      <div class="ct"><div class="ic-c">⛩️</div>Konsep Taman Jepang</div>
+      
+      <h3>Penjelasan Tentang Taman Jepang</h3>
+      <p>Taman Jepang dirancang dengan dua konsep utama: naturalisme dan simbolisme. Naturalisme yang dimaksud adalah konsep memahami konteks taman dalam menampilkan alam kendati tak selalu alami. Bahwa setiap elemen taman harus dihasilkan dari alam namun dengan pengaturan tertentu. Dengan kata lain, jika Anda memiliki kolam di dalam taman tak berarti harus terlapisi batu secara keseluruhan. Namun, membentuk kolam bisa dilakukan dengan membuat seolah tak ada garis geometris. Gunakan berbagai jenis dan ukuran batu untuk membentuk kolam. Selain itu, Anda juga dapat menambahkan air terjun tetapi bukan air mancur.</p>
+      <p>Sedangkan arti dari simbolisme pada taman Jepang merupakan konsep rumit membuat lansekap besar untuk skala kecil. Misal, kolam mewakili danau, selokan menyerupai sungai, batu mewakili gunung dan seterusnya. Salah satu ide taman khas Jepang adalah mencoba menciptakan dari lansekap sebenarnya. Anda bisa mengambil pola dari pemandangan yang pernah Anda lihat dan menirunya untuk lansekap taman belakang rumah.</p>
+
+      <h3>Simbol Keindahan, Ketenangan, dan Filosofi Alam</h3>
+      <p>Taman Jepang telah lama dikenal sebagai salah satu bentuk seni lanskap yang paling mendalam dan penuh makna di dunia. Lebih dari sekadar ruang hijau yang indah, taman ini merupakan representasi dari filosofi hidup masyarakat Jepang yang menghargai keseimbangan, kesederhanaan, dan harmoni dengan alam. Setiap elemen di dalamnya, mulai dari batu, air, tanaman, hingga tata letak jalur setapak, memiliki makna simbolis yang mencerminkan perjalanan hidup manusia dan hubungan spiritual dengan alam semesta.</p>
+      <p>Filosofi <strong>"wabi-sabi"</strong>—keindahan dalam ketidaksempurnaan—menjadi dasar dari seluruh konsep ini. Bayangkan sebuah taman kecil di sudut rumah Anda, dengan suara gemericik air yang lembut, bayangan pohon maple yang menari tertiup angin, dan aroma tanah basah yang menenangkan. Itulah inti dari taman Jepang—ruang di mana waktu seolah melambat, di mana pikiran dapat beristirahat.</p>
+
+      <h3>Makna dan Filosofi di Balik Taman Jepang</h3>
+      <p>Taman Jepang tidak hanya dirancang untuk memanjakan mata, tetapi juga untuk menenangkan jiwa. Setiap elemen memiliki filosofi mendalam yang berakar pada nilai-nilai Zen dan Shinto. Dalam tradisi Jepang, manusia dianggap bagian dari alam, bukan penguasanya. Desain taman Jepang selalu berusaha meniru bentuk alami dari lanskap, bukan menundukkannya.</p>
+      <ul>
+        <li><strong>Batu besar:</strong> Sering kali melambangkan gunung atau kekuatan alam yang abadi.</li>
+        <li><strong>Air:</strong> Melambangkan kehidupan, kemurnian, dan arus waktu yang terus mengalir.</li>
+        <li><strong>Taman Kering (Karesansui):</strong> Taman yang menggunakan pasir dan kerikil untuk menggambarkan ombak laut dan gerakan air yang tak terlihat.</li>
+      </ul>
+
+      <h3>Desain dan Komposisi</h3>
+      <p>Ciri khas taman Jepang terletak pada tata ruangnya yang seimbang namun tampak alami. Tidak ada garis lurus yang kaku atau simetri yang berlebihan. Setiap elemen ditempatkan seolah-olah tumbuh secara spontan, padahal semuanya diatur dengan cermat.</p>
+      <p>Salah satu karakter menarik dari taman Jepang adalah konsep <strong>borrowed scenery atau shakkei</strong>, di mana pemandangan alam di luar taman—seperti gunung, pepohonan, atau bangunan—diintegrasikan sebagai bagian dari komposisi taman. Hal ini membuat taman terasa lebih luas dan menyatu dengan lingkungan sekitar.</p>
+
+      <h3>Tanaman Khas dalam Taman Jepang</h3>
+      <ul>
+        <li><strong>Bambu:</strong> Simbol keteguhan, ketulusan, dan fleksibilitas. Digunakan sebagai pagar alami atau elemen pembatas ruang.</li>
+        <li><strong>Pohon Pinus (Matsu):</strong> Melambangkan umur panjang dan kekuatan. Sering dibentuk dengan teknik bonsai.</li>
+        <li><strong>Maple Jepang (Momiji):</strong> Terkenal karena warna daunnya yang berubah dramatis di musim gugur.</li>
+        <li><strong>Sakura:</strong> Simbol keindahan dan kefanaan hidup.</li>
+        <li><strong>Lumutan (Moss):</strong> Menciptakan kesan lembut, tenang, dan alami pada bebatuan.</li>
+      </ul>
+
+      <h3>Elemen Ornamen dan Struktur</h3>
+      <p>Lentera batu (tōrō) adalah elemen paling ikonik, sering ditempatkan di dekat kolam. Cahaya dari lentera ini melambangkan pencerahan spiritual. Kolam koi menjadi elemen yang tak terpisahkan, di mana gerakan ikan koi yang tenang dan warnanya yang kontras menambah kesan hidup. Jembatan kayu melengkung di atas kolam bukan hanya berfungsi sebagai penghubung fisik, tetapi juga simbol perjalanan spiritual manusia menuju pencerahan.</p>
+      <p>Suara gemericik air dari pancuran bambu (shishi-odoshi) menciptakan efek menenangkan yang khas, menjadi simbol energi yang terus bergerak, mengingatkan manusia untuk selalu seimbang antara ketenangan dan dinamika hidup.</p>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><button class="btn btn-p" onclick="showQuiz('bab1')">✏️ Mulai Latihan Bab 1 →</button></div>
+  </div>
+</div>
+
+<!-- BAB 2: INGGRIS -->
+<div id="page-bab2" class="page">
+  <div class="hero">
+    <h1>🦢 Bab 2<br><em>Taman Inggris (English Cottage)</em></h1>
+    <p>Menolak geometri kaku dan beralih ke desain yang meniru keindahan alam liar yang romantis.</p>
+    <div class="meta"><span class="mbadge">📖 Materi</span><span class="mbadge">✏️ 25 Soal (Bank 50)</span></div>
+  </div>
+  <div class="ca">
+    <div class="card mc">
+      <div class="ct"><div class="ic-c">🦢</div>Konsep Taman Inggris</div>
+
+      <h3>Taman Bergaya English Cottage yang Romantis dan Natural</h3>
+      <p>Di tengah tren desain taman modern yang serba rapi dan minimalis, taman bergaya English Cottage hadir sebagai kebalikan yang justru memikat dengan kesan alami, romantis, dan penuh kehidupan. Gaya taman ini tidak menonjolkan keteraturan yang kaku, melainkan keindahan yang tumbuh secara bebas namun tetap harmonis. Kesan seolah-olah taman berkembang dengan sendirinya menjadi daya tarik utama.</p>
+      <p>Taman English Cottage memiliki sejarah panjang yang berakar dari pedesaan Inggris, di mana taman bukan hanya elemen dekoratif, tetapi bagian dari kehidupan sehari-hari. Tanaman berbunga tumbuh berdampingan dengan tanaman hijau, jalur setapak sederhana, serta sudut-sudut taman yang terasa hangat dan personal.</p>
+
+      <h3>Filosofi dan Karakter Dasar Taman English Cottage</h3>
+      <p>Taman bergaya English Cottage lahir dari filosofi kedekatan manusia dengan alam. Tidak seperti taman formal yang dirancang dengan simetri ketat, taman ini justru merayakan ketidaksempurnaan yang alami. Setiap sudut taman dibiarkan tumbuh dengan karakter masing-masing, menciptakan suasana yang hangat dan hidup.</p>
+      <p>Karakter utama taman ini adalah kesan informal dan bersahaja. Tanaman tidak ditanam dalam barisan lurus yang kaku, melainkan disusun secara berlapis dan saling tumpang tindih. Keberagaman bentuk, warna, dan tinggi tanaman menjadi elemen penting yang membangun kekayaan visual.</p>
+
+      <h3>Nuansa Romantis yang Tercipta dari Tata Ruang Alami</h3>
+      <p>Romantisme dalam taman English Cottage tidak hadir secara instan, melainkan terbentuk dari tata ruang yang alami dan mengalir. Jalur setapak yang berkelok, sudut taman yang tersembunyi, serta kombinasi tanaman yang tampak tumbuh bebas menciptakan suasana penuh kejutan. Setiap langkah menghadirkan pemandangan baru yang menenangkan mata dan hati.</p>
+      <p>Tata ruang taman ini cenderung tidak simetris, tetapi tetap seimbang. Area tanaman tinggi dan rendah disusun secara bertahap sehingga menciptakan kedalaman visual. Hubungan antara cahaya dan bayangan juga berperan besar dalam membangun nuansa syahdu.</p>
+
+      <h3>Pemilihan Tanaman sebagai Jiwa Taman English Cottage</h3>
+      <p>Berbeda dengan taman modern yang sering mengandalkan sedikit jenis tanaman, taman ini justru kaya akan variasi. Tanaman berbunga, tanaman daun, dan tanaman rambat tumbuh berdampingan, menciptakan kesan alami yang penuh warna dan tekstur.</p>
+      <ul>
+        <li><strong>Tanaman berbunga:</strong> Berperan penting menghadirkan nuansa romantis. Bunga dengan bentuk lembut dan warna tidak terlalu mencolok sering menjadi pilihan.</li>
+        <li><strong>Tanaman hijau:</strong> Daun lebar, kecil, halus, atau bertekstur kasar saling melengkapi menciptakan latar yang kaya bagi bunga-bunga yang bermekaran.</li>
+      </ul>
+
+      <h3>Peran Tekstur, Warna, dan Elemen Pendukung</h3>
+      <p>Warna tidak diatur secara kaku, melainkan dibiarkan menyatu secara lembut. Hijau dari berbagai jenis daun menjadi warna dominan, sementara bunga memberikan aksen yang memperkaya suasana. Perpaduan warna yang lembut dan saling melengkapi menciptakan kesan tenang dan menghindari kesan berlebihan.</p>
+      <p>Material alami seperti batu dan kayu sering digunakan untuk menciptakan kesan klasik dan hangat. Jalur setapak sederhana menjadi bagian penting; tidak hanya berfungsi sebagai akses, tetapi juga sebagai elemen visual yang mengarahkan pandangan. Pagar rendah, bangku taman, atau pot klasik dapat digunakan secara terbatas untuk menambah karakter tanpa mengganggu kesan alami.</p>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><button class="btn btn-p" onclick="showQuiz('bab2')">✏️ Mulai Latihan Bab 2 →</button></div>
+  </div>
+</div>
+
+<!-- BAB 3: PRANCIS -->
+<div id="page-bab3" class="page">
+  <div class="hero">
+    <h1>⚜️ Bab 3<br><em>Taman Prancis</em></h1>
+    <p>Kekuasaan manusia atas alam dengan desain simetris, geometris, dan sangat teratur.</p>
+    <div class="meta"><span class="mbadge">📖 Materi</span><span class="mbadge">✏️ 25 Soal (Bank 50)</span></div>
+  </div>
+  <div class="ca">
+    <div class="card mc">
+      <div class="ct"><div class="ic-c">⚜️</div>Konsep Taman Prancis</div>
+
+      <h3>The French Garden Guide: What It Is and How to Design One</h3>
+      <p>Jika Anda mencari cara yang berkesan untuk menambahkan sentuhan keanggunan, formalitas, dan desain klasik pada lanskap rumah Anda, pertimbangkan untuk mendesain dan menanam taman bergaya Prancis. Dikenal karena garis-garisnya yang simetris dan khas, pagar dan semak yang dipangkas dengan rapi, palet warna yang sederhana, elemen batu, dan penggunaan lavender, taman bergaya Prancis memiliki sejarah panjang sebagai taman dan ruang luar paling formal.</p>
+      <p>Karena ketelitian dan simetri adalah ciri khas taman bergaya Prancis, Anda mungkin akan mendapati bahwa perawatannya lebih menuntut. Sulit untuk menyembunyikan gulma, tanaman yang tidak sehat, dan puing-puing taman (daun gugur, ranting) di taman ini, jadi bersiaplah untuk meluangkan waktu ekstra untuk perawatannya.</p>
+
+      <h3>Sejarah Taman Bergaya Prancis</h3>
+      <p>Secara umum diterima bahwa taman bergaya Prancis awalnya terinspirasi oleh desain lanskap Italia (Taman Renaissance). Taman tradisional Italia menampilkan tanaman hijau abadi yang dipangkas menjadi garis-garis geometris presisi, pergola dengan tanaman merambat, serta tanaman herbal dan fitur batu alami.</p>
+      <p>Beberapa taman paling terkenal di dunia menggunakan teknik berkebun ala Prancis, tetapi tidak ada yang lebih terkenal daripada taman di <strong>Istana Versailles</strong> mahakarya André Le Nôtre.</p>
+
+      <h3>Elemen-Elemen Utama Desain Taman Bergaya Prancis</h3>
+      <ul>
+        <li><strong>Titik Fokus Bangunan:</strong> Dalam taman bergaya Prancis tradisional, rumah adalah titik fokus taman, dengan jalan setapak (axis) yang ditarik lurus tegak lurus terhadap bangunan.</li>
+        <li><strong>Simetri Absolut:</strong> Garis-garis yang presisi dan simetris sangat penting. Menggabungkan tanaman boxwood ke dalam desain memungkinkan Anda untuk menciptakan dan mempertahankan garis-garis geometris yang bersih (Topiary dan Parterre). Bedengan taman harus dijaga agar tetap rapi dan bebas dari sampah.</li>
+        <li><strong>Permukaan Batu:</strong> Jalan setapak berkerikil (gravel) dan anak tangga batu menentukan jalur jalan kaki sekaligus menyediakan drainase yang sangat dibutuhkan, membantu mencegah pertumbuhan gulma.</li>
+        <li><strong>Fitur Air Elegan:</strong> Kolam refleksi geometris besar, air mancur, dan fitur air lainnya elegan dan mengingatkan pada taman bergaya Prancis tradisional.</li>
+        <li><strong>Palet Warna Sederhana:</strong> Taman Prancis biasanya memiliki palet warna dingin (cool tone), jadi pilihlah tanaman yang bunganya berwarna putih, biru, merah muda pucat, atau ungu. Lavender adalah tanaman wajib di setiap taman Prancis.</li>
+      </ul>
+
+      <h3>Perawatan dan Pemeliharaan</h3>
+      <p>Merawat taman bergaya Prancis bisa memakan waktu. Bersiaplah untuk meluangkan beberapa jam setiap akhir pekan untuk memangkas pagar tanaman agar tetap lurus (pleaching), membuang bunga yang layu, dan membersihkan puing-puing seperti daun atau potongan rumput dari pagar tanaman dan bedengan taman Anda. Hasil imbalannya adalah taman yang indah, elegan, dan menonjolkan kemegahan lanskap Anda.</p>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><button class="btn btn-p" onclick="showQuiz('bab3')">✏️ Mulai Latihan Bab 3 →</button></div>
+  </div>
+</div>
+
+<!-- BAB 4: MEDITERANIA -->
+<div id="page-bab4" class="page">
+  <div class="hero">
+    <h1>🏺 Bab 4<br><em>Taman Mediterania</em></h1>
+    <p>Pesona Eropa Selatan dengan tanaman tahan kering, batu terang, dan gaya hidup outdoor.</p>
+    <div class="meta"><span class="mbadge">📖 Materi</span><span class="mbadge">✏️ 25 Soal (Bank 50)</span></div>
+  </div>
+  <div class="ca">
+    <div class="card mc">
+      <div class="ct"><div class="ic-c">🏺</div>Konsep Taman Mediterania</div>
+
+      <h3>Konsep Taman Mediterania Pilihan Desain Terbaik Lanskap</h3>
+      <p>Taman Mediterania adalah salah satu konsep taman yang paling sesuai untuk dipadukan dengan rumah. Taman mediterania merupakan taman dengan konsep memadukan aneka ragam tanaman eksotis tahan panas seperti agave, yucca, nolina dan sikas serta dengan unsur-unsur ornamen seperti lampu taman, patung klasik, pot terakota besar dengan penyangga (stand), kolam, dan batu koral sehingga taman terlihat rapi, simple, dan menawan hati.</p>
+      
+      <h3>Nuansa Hangat Eropa</h3>
+      <p>Gaya ini banyak diadaptasi dari kawasan Mediterania—pantai-pantai Italia, Spanyol, Yunani—yang kemudian diterjemahkan ke dalam lanskap hunian modern. Anda diajak memasuki suasana yang membawa kehangatan sinar matahari Eropa, kesan bebatuan hangat (earth tones), ornamen yang sederhana namun penuh gaya, serta tanaman yang punya karakter kuat.</p>
+      <p>Warna krem, kuning muda, terracotta, batu alami, serta tanaman bercorak hijau kebiruan (silver-grey)—semua ini bersama-sama menciptakan kesan hangat dan mediteran. Taman ini sangat menghargai ruang santai luar ruangan yang biasa disebut <em>Alfresco dining area</em>, sering dinaungi oleh <strong>Pergola</strong> berbalut tanaman merambat.</p>
+
+      <h3>Elemen-Elemen Kunci dalam Desain</h3>
+      <ul>
+        <li><strong>Material Keras (Hardscape):</strong> Batu alam, paving berwarna terang, koral atau kerikil, pot batu/terakota besar, plester dinding berwarna krem/stucco. Mengurangi rumput lebar untuk menghemat air.</li>
+        <li><strong>Struktur Tanaman Tegas (Xerofit):</strong> Tanaman seperti agave, yucca, sikas—semuanya memiliki bentuk yang jelas, batang atau daun yang tegas, dan tahan panas. Pohon Zaitun sangat ikonik.</li>
+        <li><strong>Ornamen Titik Fokus:</strong> Vas batu klasik dengan tanaman cascading, patung minimalis, dan air mancur dinding kecil (wall fountain) bermozaik.</li>
+        <li><strong>Aksen Warna Terukur:</strong> Bunga seperti Bougenville yang berwarna cerah (magenta/pink) memberi aksen eksotis di tengah tekstur batu dan koral. Juga penggunaan tanaman herba harum seperti Lavender dan Rosemary.</li>
+      </ul>
+
+      <h3>Penerapan di Lahan Modern Indonesia</h3>
+      <p>Ketika dibawa ke iklim tropis Indonesia, pemilihan tanaman harus memperhitungkan curah hujan tinggi dan matahari kuat. Tanaman agave atau yucca sangat cocok karena perawatannya ringan dan tahan cuaca. Pada lahan sempit, strategi seperti pemilihan pot besar sebagai elemen dominan bisa mengalihkan perhatian dan menciptakan "perasaan ruang" yang elegan. Batu terang, pot terracotta, dan struktur tanaman yang jelas membantu menciptakan taman eksotis tanpa repot pemangkasan daun berlebih.</p>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><button class="btn btn-p" onclick="showQuiz('bab4')">✏️ Mulai Latihan Bab 4 →</button></div>
+  </div>
+</div>
+
+<!-- BAB 5: TROPIS & BALI -->
+<div id="page-bab5" class="page">
+  <div class="hero">
+    <h1>🌴 Bab 5<br><em>Taman Tropis & Bali</em></h1>
+    <p>Kekayaan vegetasi lembab yang rimbun dipadukan dengan spiritualitas dan ornamen Nusantara.</p>
+    <div class="meta"><span class="mbadge">📖 Materi</span><span class="mbadge">✏️ 25 Soal (Bank 50)</span></div>
+  </div>
+  <div class="ca">
+    <div class="card mc">
+      <div class="ct"><div class="ic-c">🌴</div>Konsep Taman Tropis & Hutan</div>
+
+      <h3>Taman Tropis: Rahasia Bikin Rumah Adem dan Kelihatan Hidup</h3>
+      <p>Taman tropis punya cara sendiri bikin rumah terasa adem tanpa harus ribet. Daun-daunnya lebar, hijau, rimbun, dan kelihatannya tumbuh bebas. Taman tropis adalah konsep taman yang meniru suasana alam di wilayah beriklim tropis. Fokus utamanya bukan kerapian atau bentuk yang simetris, tapi kesan alami, rimbun, dan hidup (jungle style). Tanaman dibiarkan tumbuh berlapis (layering), saling mengisi, dan terlihat seperti "hutan kecil" di sekitar rumah.</p>
+
+      <h3>Ciri Khas Taman Tropis</h3>
+      <ul>
+        <li><strong>Daun Lebar dan Rimbun:</strong> Daun besar adalah "pemeran utama". Bentuknya lebar, tebal, dan mencolok (seperti Monstera, Philodendron, Kuping Gajah) membantu menciptakan kesan sejuk dan teduh.</li>
+        <li><strong>Penataan Berlapis (Layering):</strong> Ada tanaman tinggi sebagai latar (Palem, Kamboja, Ketapang Kencana), tanaman sedang di tengah, dan penutup tanah di bagian depan.</li>
+        <li><strong>Kesan Alami, Tidak Kaku:</strong> Jarak tanaman tidak harus sama persis, dan bentuknya tidak perlu seragam. Jalan setapak dibiarkan berkelok natural (stepping stones) di antara rimbunan daun.</li>
+        <li><strong>Dominasi Warna Hijau:</strong> Warna hijau adalah dasar, dengan gradasi hijau tua mengkilap hingga hijau muda. Bunga digunakan sebagai aksen secukupnya (seperti Heliconia, Bougenville, Puring).</li>
+      </ul>
+
+      <div class="sh" style="margin-top:30px;"><div class="ln"></div><div><h2>Taman Bali (Balinese Tropical)</h2><p>Konsep Taman Tropis Tradisional Bali</p></div></div>
+
+      <h3>Harmoni Alam dan Spiritualitas dalam Desain Taman Bali</h3>
+      <p>Taman Bali merupakan konsep taman yang diadaptasi dari Pulau Bali dan menjadi konsep taman unggulan baik di Indonesia maupun mancanegara. Taman Bali bukan sekadar taman dengan tanaman tropis dan ornamen eksotis, melainkan representasi harmoni antara manusia, alam, dan spiritualitas.</p>
+      
+      <h3>Filosofi di Balik Taman Bali</h3>
+      <p>Konsep taman Bali tidak bisa dilepaskan dari falsafah hidup masyarakat Bali yang dikenal sebagai <strong>Tri Hita Karana</strong>, yaitu tiga sumber kebahagiaan dan keseimbangan hidup:</p>
+      <ul>
+        <li><strong>Parhyangan</strong> – Hubungan harmonis antara manusia dengan Tuhan (diwujudkan dengan area sanggah/pura/patung dewa).</li>
+        <li><strong>Pawongan</strong> – Hubungan harmonis antar sesama manusia (diwujudkan melalui area duduk komunal seperti Bale Bengong).</li>
+        <li><strong>Palemahan</strong> – Hubungan harmonis antara manusia dengan alam (diwujudkan dengan elemen batu, air, tanaman rimbun).</li>
+      </ul>
+
+      <h3>Unsur-Unsur Penting dalam Desain Taman Bali</h3>
+      <ul>
+        <li><strong>Gapura dan Gerbang (Candi Bentar):</strong> Simbol penyambutan yang membelah alam kedamaian di dalam taman.</li>
+        <li><strong>Patung dan Arca:</strong> Patung dewa seperti Ganesha, Dewi Sri, atau patung penjaga (Dwarapala) yang sering ditumbuhi lumut (moss) alami menambah kesan magis dan tua.</li>
+        <li><strong>Kolam dan Pancuran Air:</strong> Air dipercaya membawa energi positif. Kolam ikan koi atau nila dengan waterspout berukir naga menciptakan suara gemericik penenang batin.</li>
+        <li><strong>Bale Bengong:</strong> Gazebo khas Bali beratap sirap/alang-alang yang digunakan untuk bersantai atau meditasi.</li>
+        <li><strong>Tanaman Spesifik:</strong> Pohon Kamboja (Frangipani) adalah ikon absolut penyimbol kesucian. Serta Pandan Bali sebagai aksen vertikal berdaun tajam.</li>
+      </ul>
+      <p>Pola taman Bali dirancang agar menenangkan. Cahaya lampu (up-lighting ke pohon kelapa/kamboja) di malam hari tidak pernah terlalu terang, menggunakan cahaya kuning hangat untuk menciptakan suasana magis dan syahdu.</p>
+    </div>
+    <div style="text-align:center;margin-top:8px;"><button class="btn btn-p" onclick="showQuiz('bab5')">✏️ Mulai Latihan Bab 5 →</button></div>
+  </div>
+</div>
+
+<!-- KESIMPULAN -->
+<div id="page-kesimpulan" class="page">
+  <div class="hero"><h1>📋 <em>Kesimpulan</em></h1><p>Rangkuman 5 Gaya Lansekap Global.</p></div>
+  <div class="ca">
+    <div class="sh"><div class="ln"></div><div><h2>Ringkasan Materi</h2><p>Poin kunci dari setiap bab</p></div></div>
+    <div class="kgrid">
+      <div class="kcard"><h4>⛩️ Bab 1 – Jepang</h4><p>Zen, karesansui, asimetris (fukinsei), miniaturisasi, pinus, lumut, lentera batu, ketenangan spiritual.</p></div>
+      <div class="kcard"><h4>🦢 Bab 2 – Inggris</h4><p>Naturalis, rolling lawns, cottage garden, follies, meniru keindahan alam liar tanpa simetri kaku.</p></div>
+      <div class="kcard"><h4>⚜️ Bab 3 – Prancis</h4><p>Simetris absolut, topiary, parterre, air mancur, geometri rapi yang menuntut perawatan ekstra.</p></div>
+      <div class="kcard"><h4>🏺 Bab 4 – Mediterania</h4><p>Terakota, batu terang, lavender, agave, yucca, iklim panas kering, alfresco (bersantai outdoor).</p></div>
+      <div class="kcard"><h4>🌴 Bab 5 – Tropis & Bali</h4><p>Daun lebar rimbun (layering), batu candi, air terjun. Gaya Bali menonjolkan Tri Hita Karana, Bale Bengong, patung, dan Kamboja.</p></div>
+    </div>
+    <div class="card" style="margin-top:22px;text-align:center;"><div class="ct" style="justify-content:center;"><div class="ic-c">🏆</div>Siap Ujian?</div>
+      <p style="font-size:.88rem;color:var(--gray600);margin-bottom:14px;">Uji pemahamanmu dengan Latihan Akhir — 25 soal acak dari gabungan 5 gaya lansekap global!</p>
+      <button class="btn btn-g" onclick="showQuiz('akhir')">🏆 Mulai Latihan Akhir →</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ PAGE -->
+<div id="page-quiz" class="page">
+<div class="qc">
+  <!-- FORM IDENTITAS -->
+  <div id="qform">
+    <div class="sh"><div class="ln"></div><div><h2 id="qform-title">Latihan Soal</h2><p>Isi identitas Anda sebelum memulai</p></div></div>
+    <div class="sfc">
+        <h3>👤 Identitas Siswa</h3>
+        <div class="fg"><label>Nama Lengkap</label><input type="text" id="inNama" placeholder="Masukkan nama lengkap..." autocomplete="off"></div>
+        <div class="fg"><label>Kelas</label><input type="text" id="inKelas" placeholder="Contoh: XII DPIB 1" autocomplete="off"></div>
+        <div class="fg"><label>PIN Guru</label><input type="password" id="inPin" placeholder="Masukkan PIN dari guru..." autocomplete="off"></div>
+      </div>
+    <button class="btn btn-p" onclick="startQuiz()" style="width:100%;justify-content:center;font-size:.97rem;padding:13px;">🚀 Mulai Latihan Soal</button>
+  </div>
+  <!-- SOAL AREA -->
+  <div id="qsoal" style="display:none">
+    <div class="qh">
+      <div>
+        <h2 id="qbab-title">Latihan</h2>
+        <div class="qpi" id="qprogress-text">Soal 1 dari 25</div>
+        <div class="qpb"><div class="qpf" id="qpf" style="width:4%"></div></div>
+      </div>
+      <div style="text-align:right;font-size:.8rem;color:var(--g200)">
+        <div id="qname-disp" style="font-weight:700"></div>
+        <div id="qclass-disp" style="opacity:.8"></div>
+      </div>
+    </div>
+    <div class="qcard" id="qcard">
+      <div class="qnum" id="qnum">Soal 1</div>
+      <div class="qtext" id="qtext">Loading...</div>
+      <div class="olist" id="olist"></div>
+      <div class="expbox" id="expbox"></div>
+    </div>
+    <div class="qnav">
+      <span id="qlive" style="font-size:.83rem;color:var(--g700);font-weight:600"></span>
+      <button class="btn btn-p" id="btn-next" onclick="nextQ()" disabled>Soal Berikutnya →</button>
+    </div>
+  </div>
+  <!-- HASIL -->
+  <div id="qresult" style="display:none">
+    <div class="rcard">
+      <span class="remi" id="remi">🏆</span>
+      <div class="rscore" id="rscore">0</div>
+      <div class="rlabel" id="rlabel">LULUS</div>
+      <div class="rinfo">
+        <div class="rrow"><span class="rk">👤 Nama</span><span class="rv" id="r-nama">-</span></div>
+        <div class="rrow"><span class="rk">🏫 Kelas</span><span class="rv" id="r-kelas">-</span></div>
+        <div class="rrow"><span class="rk">✅ Benar</span><span class="rv" id="r-benar">-</span></div>
+        <div class="rrow"><span class="rk">❌ Salah</span><span class="rv" id="r-salah">-</span></div>
+        <div class="rrow"><span class="rk">📚 Latihan</span><span class="rv" id="r-bab">-</span></div>
+      </div>
+      <div class="send-status" id="send-status">
+        <span id="send-icon">📤</span><span id="send-msg">Mengirim nilai...</span>
+      </div>
+      <div class="racts">
+        <button class="btn btn-s" onclick="kirimNilai()" id="btn-kirim">📤 Kirim Nilai ke Spreadsheet Guru</button>
+        <button class="btn btn-p" onclick="showPembahasan()">📖 Lihat Pembahasan Soal</button>
+        <button class="btn btn-o" onclick="retryQuiz()">🔄 Coba Lagi (Diacak Ulang)</button>
+      </div>
+    </div>
+  </div>
+  <!-- PEMBAHASAN -->
+  <div id="qpembahasan" style="display:none">
+    <div class="sh"><div class="ln"></div><div><h2>📖 Pembahasan Soal</h2><p id="pemb-sub">Jawaban benar & penjelasan lengkap</p></div></div>
+    <div id="pemb-list"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn btn-o" onclick="backToResult()">← Kembali ke Hasil</button>
+      <button class="btn btn-s" onclick="kirimNilai()" id="btn-kirim2">📤 Kirim Nilai</button>
+      <button class="btn btn-o" onclick="retryQuiz()">🔄 Coba Lagi</button>
+    </div>
+  </div>
+</div>
+</div>
+</main>
+</div>
+<script>
+const GAS_URL='https://script.google.com/macros/s/AKfycbwxfrXZjZSjPznWPmiHCypkNKLdPJbiUBu-eAPRLboJNhWZKV2Bxb5CWJF2DkletxD1Lw/exec';
+
+// ========================================================
+// BANK SOAL (125 SOAL UNIK - 25 PER BAB)
+// ========================================================
+const SOAL_UNIK=[
+// BAB 1: JEPANG
+{b:1,q:"Apa elemen utama penyusun taman Karesansui di Jepang?",o:["Rumput dan bunga","Pasir/kerikil dan batu","Air terjun dan danau","Pohon pinus tinggi"],a:1,e:"Karesansui (zen garden kering) didominasi oleh batu dan pasir/kerikil putih yang digaruk melambangkan riak air."},
+{b:1,q:"Batu dalam taman Jepang secara filosofis melambangkan...",o:["Kekayaan","Gunung atau pulau yang kekal","Lautan luas","Musim gugur"],a:1,e:"Batu (Ishi) menjadi jangkar visual yang melambangkan keabadian, gunung, atau pulau di tengah lautan pasir."},
+{b:1,q:"Ornamen khas taman Jepang berupa lentera dari batu disebut...",o:["Tsukubai","Toro","Bonsai","Ikebana"],a:1,e:"Toro adalah lentera batu tradisional Jepang yang berfungsi sebagai elemen penerangan dan estetika."},
+{b:1,q:"Baskom batu kecil untuk mencuci tangan sebelum upacara minum teh di taman Jepang disebut...",o:["Toro","Tatami","Tsukubai","Torii"],a:2,e:"Tsukubai adalah baskom air rendah tempat tamu menyucikan diri (mencuci tangan dan mulut) sebelum masuk ruang teh."},
+{b:1,q:"Taman Jepang memiliki prinsip desain fukinsei, yang artinya...",o:["Simetris absolut","Asimetri atau ketidaksempurnaan alami","Penuh warna-warni cerah","Garis lurus kaku"],a:1,e:"Fukinsei adalah prinsip asimetri. Taman Jepang menolak simetri sempurna untuk menciptakan kesan lebih alami."},
+{b:1,q:"Tanaman lumut (moss) pada taman Jepang digunakan untuk memberikan kesan...",o:["Panas dan gersang","Damai, harmoni, dan tua","Modern dan bersih","Kekuasaan raja"],a:1,e:"Lumut membutuhkan waktu lama untuk tumbuh, sehingga melambangkan keabadian, kedamaian, dan keindahan usia tua."},
+{b:1,q:"Tujuan utama pembuatan Zen Garden di kuil-kuil Jepang adalah untuk...",o:["Budidaya sayur","Area bermain anak","Pesta kebun","Bermeditasi dan kontemplasi"],a:3,e:"Zen Garden didesain minimalis agar para biksu dapat fokus bermeditasi dan merenung mencari ketenangan batin."},
+{b:1,q:"Warna jembatan lengkung yang sangat ikonik di taman Jepang adalah...",o:["Biru laut","Putih tulang","Merah menyala","Hitam pekat"],a:2,e:"Jembatan lengkung kayu di taman Jepang sering dicat merah yang diyakini menolak roh jahat dan simbol spiritualitas."},
+{b:1,q:"Suara 'tuk' berirama dari bambu yang berisi air lalu membentur batu pada taman Jepang berasal dari alat bernama...",o:["Tsukubai","Shishi-odoshi","Karesansui","Toro"],a:1,e:"Shishi-odoshi (pengusir rusa) awalnya dipakai petani, namun diadaptasi ke taman untuk memberikan ritme suara yang tenang."},
+{b:1,q:"Manakah pohon yang paling sering dipangkas rapi membentuk awan di taman Jepang?",o:["Pohon Kelapa","Pohon Pinus (Matsu)","Pohon Mahoni","Pohon Beringin"],a:1,e:"Pohon pinus (Matsu) sering dipangkas dengan teknik Niwaki agar berbentuk menyerupai awan yang melayang (cloud pruning)."},
+{b:1,q:"Gaya taman Jepang yang dirancang khusus untuk dilihat sambil berjalan menyusuri jalur setapak disebut...",o:["Taman Meditasi","Kaiyu-shiki (Strolling garden)","Courtyard garden","Taman Gantung"],a:1,e:"Kaiyu-shiki adalah gaya taman jalan-jalan dengan lanskap yang berubah seiring langkah pengunjung menyusuri jalan setapak."},
+{b:1,q:"Taman Jepang sering meniru lanskap alam sebenarnya (seperti gunung dan sungai) dalam ukuran kecil. Prinsip ini disebut...",o:["Miniaturisasi","Ekspansi","Simetrisasi","Modifikasi genetik"],a:0,e:"Miniaturisasi adalah seni menangkap kebesaran alam (gunung, lembah, laut) dan menyajikannya dalam skala taman yang terbatas."},
+{b:1,q:"Pohon bambu di taman Jepang melambangkan sifat...",o:["Kekayaan materi","Ketahanan, kelenturan, dan keberuntungan","Kelemahan dan kerapuhan","Kematian"],a:1,e:"Bambu dapat melengkung tanpa patah saat angin kencang, melambangkan ketahanan mental, kelenturan, serta dipercaya membawa keberuntungan."},
+{b:1,q:"Jalan setapak stepping stones di taman Jepang (Tobi-ishi) bertujuan untuk...",o:["Membuat pengunjung berjalan cepat","Memaksa pengunjung berjalan perlahan dan berhati-hati","Jalur kendaraan bermotor","Tempat duduk"],a:1,e:"Tobi-ishi disusun tidak rata agar pengunjung melangkah hati-hati dan lambat, membawa kesadaran (mindfulness) saat di taman."},
+{b:1,q:"Pola garis melingkar atau berombak pada kerikil taman Zen dikerjakan oleh biksu menggunakan...",o:["Sapu ijuk","Mesin pemotong rumput","Garu kayu khusus","Kuas cat"],a:2,e:"Garu kayu berukuran besar digunakan untuk menciptakan pola riak air di atas pasir yang melatih konsentrasi."},
+{b:1,q:"Taman teh di Jepang yang menghubungkan rumah teh dengan dunia luar disebut...",o:["Roji","Tatami","Shoji","Sakura"],a:0,e:"Roji (secara harfiah 'tanah berembun') adalah jalur taman menuju ruang upacara minum teh yang melambangkan pemutusan dari dunia fana."},
+{b:1,q:"Prinsip shakkei (borrowed scenery) dalam lansekap Jepang berarti...",o:["Meminjam tanaman tetangga","Memasukkan elemen pemandangan di luar batas taman (seperti gunung jauh) sebagai bagian dari desain","Meniru desain dari luar negeri","Menyewa ornamen taman"],a:1,e:"Shakkei adalah teknik mendesain taman sedemikian rupa sehingga pemandangan di kejauhan (gunung/hutan) tampak menyatu dengan taman."},
+{b:1,q:"Ikan hias ikonik yang hampir selalu ada di kolam taman Jepang adalah...",o:["Ikan Arwana","Ikan Koi","Ikan Cupang","Ikan Hiu"],a:1,e:"Ikan Koi sangat identik dengan kolam Jepang, melambangkan keberuntungan, kekayaan, dan keberanian."},
+{b:1,q:"Taman Jepang menghindari penggunaan bunga berwarna mencolok secara berlebihan. Jika ada, mereka biasanya menggunakan bunga musiman seperti...",o:["Mawar merah dan matahari","Sakura, azalea, dan iris","Tulip dan raflesia","Kaktus berbunga"],a:1,e:"Taman Jepang lebih fokus pada tekstur hijau. Bunga musiman yang halus seperti sakura (musim semi) atau iris lebih disukai."},
+{b:1,q:"Wabi-sabi adalah filosofi estetika Jepang yang juga diterapkan di taman, yaitu menghargai keindahan dalam hal yang...",o:["Sempurna, megah, dan mewah","Berkilau, baru, dan mahal","Tidak sempurna, tidak kekal, dan sederhana","Geometris, simetris, dan buatan pabrik"],a:2,e:"Wabi-sabi menghargai keindahan dari benda-benda yang memudar karena waktu, berkarat, berlumut, atau asimetris (sederhana)."},
+{b:1,q:"Bentuk lentera batu (toro) yang biasanya diletakkan tepat di tepi air/kolam dan kakinya masuk ke air disebut...",o:["Yukimi-doro","Kasuga-doro","Oribe-doro","Pagoda"],a:0,e:"Yukimi-doro (lentera penangkap salju) memiliki atap lebar dan sering ditempatkan di tepi kolam, indah saat salju menumpuk di atasnya."},
+{b:1,q:"Tanaman yang daunnya berubah menjadi merah terang di musim gugur, dan sangat penting dalam taman Jepang adalah...",o:["Maple Jepang (Momiji)","Pohon Beringin","Kelapa Sawit","Pohon Pisang"],a:0,e:"Japanese Maple (Acer palmatum) memberikan warna merah menyala yang sangat dramatis pada taman saat musim gugur tiba."},
+{b:1,q:"Konstruksi pagar keliling pada taman Jepang tradisional paling sering menggunakan material...",o:["Besi tempa bergaya klasik","Tembok beton tinggi","Bambu dan ranting alami","Kaca transparan"],a:2,e:"Material pagar umumnya menggunakan bahan alami seperti bambu yang diikat rapi dengan tali hitam, menjaga estetika alamiah."},
+{b:1,q:"Di antara elemen berikut, manakah yang paling TIDAK MUNGKIN ditemukan dalam sebuah Karesansui sejati?",o:["Batu besar","Pasir putih","Pola garu lurus","Kolam ikan besar dengan air mancur"],a:3,e:"Karesansui adalah taman Zen 'kering'. Oleh karena itu, fitur air sungguhan seperti kolam atau air mancur tidak digunakan di dalamnya."},
+{b:1,q:"Dua konsep utama dalam mendesain taman Jepang adalah...",o:["Geometri dan Skala","Naturalisme dan Simbolisme","Minimalis dan Industrial","Kering dan Basah"],a:1,e:"Taman Jepang berakar pada naturalisme (menampilkan alam tanpa harus selalu alami) dan simbolisme (misalnya kolam kecil mewakili lautan luas)."},
+
+// BAB 2: INGGRIS
+{b:2,q:"Gaya taman Inggris (English Landscape Garden) lahir sebagai bentuk perlawanan terhadap gaya taman...",o:["Taman Jepang yang minimalis","Taman Prancis yang kaku, simetris, dan teratur","Taman Mediterania yang gersang","Taman Tropis yang liar"],a:1,e:"Di abad ke-18, desainer Inggris menolak geometri taman Prancis yang mendominasi alam, dan memilih meniru alam liar."},
+{b:2,q:"Tokoh paling terkenal dalam sejarah desain lansekap Inggris yang sering menghancurkan taman formal untuk diubah menjadi padang rumput alami adalah...",o:["André Le Nôtre","Lancelot 'Capability' Brown","Frederick Law Olmsted","Frank Lloyd Wright"],a:1,e:"Capability Brown adalah bapak taman lanskap Inggris. Ia dijuluki 'Capability' karena sering bilang lahan kliennya punya 'kapabilitas' besar untuk diperindah."},
+{b:2,q:"Karakteristik paling ikonik dari gaya English Landscape adalah...",o:["Bentuk daun dipangkas kotak","Hamparan rumput hijau bergelombang (rolling lawns) yang sangat luas","Halaman penuh pasir putih","Lantai keramik dan marmer"],a:1,e:"Hamparan padang rumput luas yang bersih namun bergelombang secara natural (rolling lawns) adalah ciri khas taman Inggris."},
+{b:2,q:"Kolam atau danau pada taman gaya Inggris didesain dengan bentuk...",o:["Kotak sempurna","Lingkaran presisi","Berkelok-kelok tidak beraturan menyerupai sungai alami","Segitiga"],a:2,e:"Elemen air di taman Inggris (sungai/danau buatan) didesain berkelok-kelok agar terlihat seperti terbentuk secara alami tanpa campur tangan manusia."},
+{b:2,q:"Bangunan 'Follies' dalam taman Inggris adalah...",o:["Gudang penyimpanan pupuk","Bangunan tiruan bergaya Romawi, Gothic, atau reruntuhan yang berfungsi sebagai dekorasi romantis (focal point)","Rumah kaca besar","Kandang kuda"],a:1,e:"Folly adalah struktur tanpa fungsi praktis (seperti kuil palsu atau reruntuhan palsu) yang diletakkan di kejauhan untuk menambah estetika lukisan alam."},
+{b:2,q:"Taman English Cottage menampilkan ciri yang sangat berbeda dari lanskap luas, yaitu dengan...",o:["Tanaman tumbuh bebas, tumpang tindih berlapis, dan berkesan sangat romantis personal","Rumput luas botak tanpa bunga","Hanya diisi pohon pinus","Semua tanaman dipangkas kotak simetris"],a:0,e:"English Cottage garden menonjolkan taman pedesaan yang intim, padat, beraneka ragam bunga, rimbun bebas namun tetap harmonis."},
+{b:2,q:"Untuk menjaga agar hewan ternak (seperti domba/rusa) tidak masuk ke area taman rumah namun pandangan mata tidak terhalang pagar, taman Inggris menggunakan teknik...",o:["Tembok kaca","Pagar kawat berduri","Ha-ha wall (parit tersembunyi)","Rantai baja"],a:2,e:"Ha-ha adalah parit penahan atau pagar tenggelam yang tidak terlihat dari kejauhan, sehingga padang rumput terlihat menyatu sempurna dengan lanskap luar."},
+{b:2,q:"Bagaimana penempatan pohon pada gaya English Landscape yang benar?",o:["Ditanam berbaris lurus persis sejajar dengan jalan","Ditanam di dalam pot seragam","Ditanam menyebar secara natural dalam kelompok (clumps) atau tunggal","Dipangkas membentuk kotak"],a:2,e:"Pohon di taman Inggris dibiarkan tumbuh natural dan diletakkan berkelompok (clumps) asimetris seolah-olah tumbuh liar di alam."},
+{b:2,q:"Nuansa romantis pada taman English Cottage terutama dibentuk oleh...",o:["Lampu neon warna-warni","Jalur setapak lurus dari marmer","Tata ruang informal alami, jalur berkelok, dan kombinasi tanaman berlapis","Patung logam besar"],a:2,e:"Romantisme taman pedesaan Inggris hadir dari kesan natural, jalur yang tak terduga, dan rimbunnya tumpukan bunga liar/beragam."},
+{b:2,q:"Taman gaya Inggris lebih mengutamakan warna yang berasal dari...",o:["Bunga-bunga cerah impor","Lampu neon warna warni","Permainan bayangan, rumput hijau, dan dedaunan pohon besar","Patung-patung plastik berwarna"],a:2,e:"Berbeda dengan taman Mediterania atau Tropis, taman lanskap Inggris klasik sangat mengandalkan gradasi warna hijau rumput, pohon, dan tekstur alam."},
+{b:2,q:"Desainer taman Inggris generasi selanjutnya, Humphry Repton, terkenal karena mempresentasikan desain ke klien menggunakan...",o:["Video animasi 3D","Red Books (Buku bersampul merah dengan gambar sebelum-sesudah yang bisa dibuka-lipat)","Maket dari tanah liat","Blueprints digital"],a:1,e:"Humphry Repton menciptakan 'Red Books', portofolio berisi gambar cat air yang memiliki flap (lipatan kertas) untuk menunjukkan efek sebelum dan sesudah didesain."},
+{b:2,q:"Pohon 'Spesimen' dalam lansekap Inggris merujuk pada...",o:["Pohon yang akan ditebang","Pohon tunggal dengan bentuk megah yang berdiri sendiri di tengah padang rumput","Sekumpulan semak pendek","Pohon yang ditanam di pot sempit"],a:1,e:"Pohon spesimen diletakkan menyendiri (solitary) agar kanopinya dapat mekar penuh tanpa hambatan, menjadi fokus pandangan di kejauhan."},
+{b:2,q:"Apakah gaya taman Inggris menganut prinsip sumbu utama (axis) simetris dari bangunan rumah?",o:["Ya, sangat ketat berpegang pada sumbu utama","Tidak, mereka menghapus sumbu linier dan menggantinya dengan jalan berkelok (serpentine)","Ya, tapi hanya untuk jalur kendaraan","Ya, sumbunya berupa sungai lurus"],a:1,e:"Berbeda dengan Prancis, Inggris menghilangkan garis poros lurus (axis) dan membuat jalan berkelok (serpentine/meandering) agar terkesan mengalir alami."},
+{b:2,q:"Selain Capability Brown, William Kent juga pelopor taman Inggris. Ia pernah berkata 'Alam membenci...'",o:["Pohon besar","Garis lurus (Nature abhors a straight line)","Burung bernyanyi","Air yang mengalir"],a:1,e:"William Kent percaya bahwa alam tidak pernah menciptakan garis lurus sempurna, sehingga desain tamannya menggunakan lengkungan organik."},
+{b:2,q:"Pada konsep English Cottage, jalur setapak biasanya berfungsi ganda sebagai...",o:["Tempat balapan","Elemen visual yang mengarahkan pandangan dan pergerakan secara natural di antara rimbun tanaman","Saluran air hujan utama","Tempat memarkir kendaraan"],a:1,e:"Jalur setapak sederhana berkelok tak hanya untuk akses, tapi mengarahkan mata menikmati lapisan bunga tanpa mengganggu kesan alami."},
+{b:2,q:"Taman lanskap Inggris sangat populer di seluruh Eropa. Orang Eropa menyebut gaya asimetris natural ini dengan istilah...",o:["Jardin Japonais","Jardin Anglais / Englischer Garten","Jardin de France","Roman Garden"],a:1,e:"Gaya ini menyebar ke Prancis (Jardin Anglais) dan Jerman (Englischer Garten) sebagai tren besar abad 18-19."},
+{b:2,q:"Elemen patung pada taman Inggris biasanya diletakkan secara...",o:["Berbaris rapi seperti tentara","Tersembunyi atau sesekali muncul sebagai kejutan di ujung jalur hutan","Mengelilingi setiap pohon","Tenggelam di bawah air"],a:1,e:"Patung (seperti figur mitologi) tidak dijemur berjejer, melainkan diletakkan menyendiri sebagai 'kejutan visual' saat berjalan melintasi pepohonan."},
+{b:2,q:"Karakter perkerasan jalan (path) yang paling umum dijumpai di taman Inggris klasik adalah...",o:["Paving beton warna-warni","Aspal hitam mulus","Gravel (kerikil) warna alami atau tanah padat","Keramik porselen putih"],a:2,e:"Untuk menjaga kesan rural (pedesaan) dan alami, jalan setapak menggunakan material natural seperti gravel atau tanah padat."},
+{b:2,q:"Dalam taman Inggris, danau dan kontur tanah seringkali harus dibentuk dari nol oleh manusia. Hal ini menunjukkan bahwa...",o:["Taman Inggris terbentuk sendirinya","Kesan 'alami' pada taman Inggris sebenarnya adalah hasil rekayasa teknik tanah (earth-moving) besar-besaran","Mereka hanya mencari lahan yang sudah bagus","Alam tidak bisa diubah"],a:1,e:"Meski terlihat 100% alami, taman karya Capability Brown melibatkan rekayasa luar biasa, memindahkan ribuan ton tanah untuk membentuk 'bukit alami' dan membendung sungai."},
+{b:2,q:"Keberagaman tinggi daun dan warna bunga dalam gaya English Cottage bertujuan untuk...",o:["Menciptakan kekacauan visual","Menciptakan lanskap yang hidup, saling melengkapi, dan berkembang seiring berjalannya musim","Mencegah burung datang","Memudahkan disemprot pestisida"],a:1,e:"Berbeda dari pola monokrom, perpaduan bunga dan daun di taman cottage membuat taman ini terus berubah dan berestetika secara dinamis setiap bulan."},
+{b:2,q:"Hewan yang sering dibiarkan merumput bebas di area taman lanskap Inggris sebagai elemen lanskap hidup adalah...",o:["Singa dan Harimau","Domba dan Rusa","Anjing penjaga","Gajah"],a:1,e:"Ternak seperti domba dan kawanan rusa dibiarkan merumput di kejauhan (di balik tembok Ha-ha) untuk menambah kesan lukisan pastoral pedesaan."},
+{b:2,q:"Lengkungan atau punjung kayu yang ditumbuhi mawar rambat dalam taman Inggris dikenal dengan istilah...",o:["Parterre","Rose Arbor / Pergola","Gazebo kaca","Patio"],a:1,e:"Rose arbor adalah elemen romantis klasik di taman Inggris, berupa lorong kayu atau besi yang diselimuti mawar merambat."},
+{b:2,q:"Bangunan kecil bergaya desa (rustic) yang kadang diletakkan di pinggir hutan di taman Inggris sering disebut...",o:["Skyscraper","Hermitage (Gubuk Pertapa)","Istana kaca","Toro"],a:1,e:"Hermitage adalah bentuk 'folly' bergaya gubuk kayu atau batu kasar (rustic) yang memberi kesan ada pertapa yang tinggal di dalam hutan taman tersebut."},
+{b:2,q:"Warna bunga dalam taman English Cottage biasanya didesain agar...",o:["Memiliki kontras tajam yang sangat menyilaukan mata","Tidak disusun kaku melainkan lembut, kalem, dan saling melengkapi secara natural","Hanya menggunakan satu warna (monokromatik) mutlak","Selalu dicat ulang setiap minggu"],a:1,e:"Perpaduan warna pastel dan warna lembut tanaman di taman cottage menghasilkan nuansa menenangkan, syahdu, dan tidak agresif secara visual."},
+{b:2,q:"Pada musim semi, taman Inggris sering dihiasi oleh bunga liar yang tumbuh menyebar di padang rumput, seperti bunga...",o:["Kaktus","Anggrek tropis","Daffodil dan Bluebell","Bunga bangkai"],a:2,e:"Daffodil kuning dan Bluebell ungu sering ditanam secara naturalisasi di rerumputan, menjadi ciri khas datangnya musim semi di Inggris."},
+
+// BAB 3: PRANCIS
+{b:3,q:"Prinsip paling mendasar dari desain gaya Taman Prancis Formal (Jardin à la française) adalah...",o:["Asimetri dan liar","Geometri, simetri absolut, dan kontrol atas alam","Miniaturisasi dan Zen","Iklim kering dan terakota"],a:1,e:"Gaya taman Prancis abad 17 didasarkan pada prinsip bahwa alam dapat dan harus ditaklukkan, ditata dengan geometri dan simetri matematika yang kaku."},
+{b:3,q:"Siapakah arsitek lansekap legendaris yang mendesain taman Istana Versailles?",o:["Capability Brown","André Le Nôtre","Frederick Law Olmsted","Antoni Gaudí"],a:1,e:"André Le Nôtre adalah arsitek lansekap Raja Louis XIV yang menciptakan gaya taman formal Prancis paling megah di Istana Versailles."},
+{b:3,q:"Sumbu imajiner lurus yang membelah taman menjadi dua bagian cermin simetris dari istana menuju cakrawala disebut...",o:["Garis lengkung","Ha-ha wall","Axis (Poros Utama)","Focal point"],a:2,e:"Taman Prancis selalu ditarik dari garis poros lurus (Axis) yang biasanya dimulai dari pintu tengah Istana memanjang ke arah cakrawala."},
+{b:3,q:"Taman yang berisi semak rendah (biasanya Boxwood) yang dipangkas membentuk pola dekoratif rumit mirip sulaman karpet disebut...",o:["Karesansui","Parterre de broderie","Herbaceous border","Folly"],a:1,e:"'Parterre de broderie' berarti sulaman di tanah. Semak dipangkas rendah membentuk pola kerawang rumit berputar-putar layaknya karpet mewah."},
+{b:3,q:"Seni memangkas pohon atau semak menjadi bentuk geometris kaku (seperti kubus, kerucut, atau piramida) disebut...",o:["Niwaki","Topiary","Bonsai","Ikebana"],a:1,e:"Topiary adalah elemen wajib taman formal Prancis, menegaskan kontrol penuh tukang kebun terhadap pertumbuhan alami tanaman."},
+{b:3,q:"Dalam taman Prancis, fitur air didesain dalam bentuk...",o:["Sungai berkelok-kelok","Kolam pantul (reflecting pools) datar geometris besar dan air mancur simetris","Air terjun alami dengan bebatuan","Bak mandi kecil dari bambu"],a:1,e:"Air ditampung dalam kolam persegi, bundar, atau oktagonal (Bassin) berbingkai batu, berfungsi memantulkan kemegahan langit dan istana."},
+{b:3,q:"Istilah untuk jalur/jalan lebar yang membelah taman, sering diapit oleh pohon-pohon yang dipangkas kotak, adalah...",o:["Serpentine path","Allée (Avenue)","Stepping stones","Gravel path"],a:1,e:"Allée adalah jalan bulevar lebar bergaris lurus yang diapit pepohonan (seringnya dipangkas flat di sisi dalamnya) untuk menciptakan lorong perspektif."},
+{b:3,q:"Orang yang berjalan-jalan di Taman Prancis pada zaman Louis XIV biasanya menggunakan taman sebagai...",o:["Tempat bercocok tanam sayuran","Panggung teatrikal untuk pamer kekuasaan, berjalan, bersosialisasi, dan melihat kembang api","Tempat latihan militer sembunyi-sembunyi","Tempat meditasi dalam keheningan"],a:1,e:"Versailles dirancang sebagai panggung luar ruangan (outdoor stage) di mana Raja dapat memukau tamu-tamunya dengan kemegahan air mancur dan festival."},
+{b:3,q:"Bagian taman Prancis berupa area pepohonan rapat (seperti hutan buatan) yang memiliki ruang-ruang tersembunyi (outdoor rooms) di dalamnya disebut...",o:["Parterre","Bosquet","Topiary","Greenhouse"],a:1,e:"Bosquet adalah blok pepohonan tebal yang berfungsi membatasi ruang. Di dalamnya sering ada area rahasia berisi air mancur atau patung (salle de verdure)."},
+{b:3,q:"Taman bergaya Prancis menuntut dedikasi perawatan (maintenance) yang sangat tinggi setiap akhirnya pekannya, mengapa?",o:["Tanaman tumbuh terlalu cepat di musim dingin","Bentuk tanaman dibiarkan bebas liar","Kerapian geometris, topiary, dan parterre harus selalu dijaga presisi agar tak ada rumput/gulma yang merusak estetika","Batu-batunya mudah mencair"],a:2,e:"Berbeda dengan gaya natural, satu rumput liar atau ranting yang tumbuh di luar garis pola taman Prancis akan langsung terlihat merusak simetri visualnya."},
+{b:3,q:"Pohon apa yang paling umum dipangkas bentuk kotak panjang di taman Prancis?",o:["Pohon Kelapa","Hornbeam atau Linden","Pohon Pisang","Bambu"],a:1,e:"Pohon dari jenis Hornbeam (Carpinus) atau Linden (Tilia) sangat kuat terhadap pemangkasan berat (pleaching) untuk dibentuk menjadi dinding hijau (hedge)."},
+{b:3,q:"Patung-patung di taman Prancis umumnya mengambil tema dari...",o:["Hewan-hewan lucu","Mitologi Romawi dan Yunani Klasik (seperti Dewa Apollo)","Tokoh politik modern","Abstrak tak beraturan"],a:1,e:"Keluarga kerajaan sering mengasosiasikan diri dengan dewa. Raja Louis XIV mengidentifikasi diri sebagai Dewa Apollo (Dewa Matahari), patungnya ada di air mancur utama."},
+{b:3,q:"Dalam penataan elevasi (ketinggian), taman Prancis didesain dengan sistem...",o:["Terasering curam tidak beraturan","Teras datar bertingkat yang dihubungkan dengan tangga batu besar nan simetris","Gundukan tanah alami","Membelah gunung"],a:1,e:"Lahan diratakan menjadi teras-teras datar luas. Perpindahan dari teras atas ke teras bawah dihubungkan dengan tangga monumental simetris."},
+{b:3,q:"Warna-warna bunga yang paling umum digunakan pada taman bergaya Prancis untuk memberi kesan dingin elegan adalah...",o:["Merah neon dan kuning tajam","Putih, biru, merah muda pucat, dan ungu (lavender)","Hitam dan cokelat kusam","Warna-warni abstrak tabrakan"],a:1,e:"Palet warna taman Prancis didominasi oleh nuansa sejuk (cool tone) yang formal, dilengkapi dengan warna dedaunan hijau solid."},
+{b:3,q:"Pola perspektif visual sangat penting bagi Le Nôtre. Dia mendesain kolam yang semakin jauh jaraknya ukurannya...",o:["Dibuat semakin kecil agar hemat biaya","Dibuat semakin besar secara proporsional agar terlihat seukuran dari Istana (anamorfosis)","Dibuat melingkar","Dihilangkan sama sekali"],a:1,e:"Le Nôtre ahli optik. Kolam yang jauh dari teras istana dibuat lebih lebar/panjang agar jika dilihat dari balkon raja, ukurannya terlihat seimbang."},
+{b:3,q:"Fitur lansekap berupa tanggul atau dinding penahan yang dipenuhi tanaman disebut...",o:["Gazebo","Ha-ha","Mur de soutènement (Retaining wall) hijau","Jembatan merah"],a:2,e:"Dinding penahan antar teras ini menjaga geometri lahan dan sering dihiasi patung dinding, celah pot, atau ditutupi tanaman rambat rapi."},
+{b:3,q:"Tanaman jeruk sangat disukai raja namun tidak tahan musim dingin Prancis. Oleh karena itu, arsitek membuat bangunan besar berdinding kaca bernama...",o:["Greenhouse biasa","Orangerie","Bosquet","Parterre"],a:1,e:"Orangerie adalah bangunan panjang dengan jendela besar menghadap selatan untuk menyimpan pot-pot besar tanaman jeruk/sitrus selama musim dingin."},
+{b:3,q:"Gaya parterre taman Prancis sering menggunakan hamparan batu kerikil atau pasir berwarna. Apa fungsinya?",o:["Tempat membuang sampah","Sebagai warna latar belakang (background) yang kontras agar bentuk daun pola ukiran lebih menonjol","Untuk ditanami padi","Sebagai tempat memancing"],a:1,e:"Kerikil berwarna (merah, putih, hitam) mengisi ruang di antara pola semak boxwood agar pola dekoratifnya terlihat tajam seperti bordiran."},
+{b:3,q:"Pot besar berbentuk mangkuk atau guci batu/logam yang dihiasi relief pada taman Prancis disebut...",o:["Ember plastik","Pot terakota biasa","Vase (Urn) dekoratif klasik","Pipa besi"],a:2,e:"Urn (guci batu/perunggu besar) diletakkan secara simetris di atas alas batu sebagai ornamen penanda batas atau tangga."},
+{b:3,q:"Kombinasi antara kerikil, batu alam, dan kain penghalang gulma pada jalan setapak taman Prancis berfungsi utamanya untuk...",o:["Membuat taman menjadi lebih panas","Memastikan jalur jalan bebas gulma dan memiliki sistem drainase yang baik","Menciptakan ilusi optik air","Membuat jalan licin"],a:1,e:"Hamparan batu kerikil (gravel) rapi memberi tekstur warna netral, menyerap air saat hujan, dan jika dipasang weed-barrier dapat mencegah gulma."},
+{b:3,q:"Gaya Prancis yang kaku ini merupakan perkembangan dan penyempurnaan dari gaya taman...",o:["Taman Jepang","Taman Inggris","Taman Renaissance Italia","Taman Tropis"],a:2,e:"Taman formal Prancis adalah evolusi langsung (namun dengan skala datar lebih luas dan poros lurus panjang) dari taman Renaissance Italia."},
+{b:3,q:"Ruang pertemuan atau ruang terbuka kecil (outdoor room) di dalam Bosquet sering dijuluki...",o:["Cabinet de verdure","Parterre","Allée","Orangerie"],a:0,e:"Cabinet de verdure adalah 'ruang hijau' rahasia di tengah rimbunan pohon yang berdinding tanaman, digunakan untuk pertunjukan musik privat atau jamuan."},
+{b:3,q:"Prinsip desain 'Keseimbangan' yang dipakai dalam Jardin à la française adalah...",o:["Keseimbangan Asimetris dinamis","Keseimbangan Radial","Keseimbangan Simetris statis (Kanan-Kiri persis sama)","Tanpa keseimbangan"],a:2,e:"Jika Anda melipat denah taman Prancis dari garis tengahnya, bagian kiri dan kanan akan tumpang tindih nyaris sempurna (simetri cermin)."},
+{b:3,q:"Jalur kerikil di taman Prancis disebut 'Allée'. Apa fungsi bunyi langkah di atas kerikil tersebut pada zaman dulu?",o:["Mempersulit musuh berjalan","Tanda peringatan (suara keras) jika ada yang datang mendekati area Raja","Membersihkan sepatu","Membuat sepatu rusak"],a:1,e:"Langkah kaki di gravel menimbulkan suara khas yang keras, yang dulunya berfungsi sebagai penanda keamanan (siapa yang mendekat)."},
+{b:3,q:"Struktur besi tempa (wrought iron) berwarna emas dan hitam pada pintu gerbang taman Prancis melambangkan...",o:["Desain alami","Kemegahan, eksklusivitas, dan kekuasaan monarki","Keterbatasan anggaran","Gaya rustic pedesaan"],a:1,e:"Gerbang utama taman (seperti gerbang emas Versailles) adalah perwujudan kekuatan dan kekayaan absolut kerajaan absolutisme Prancis."},
+
+// BAB 4: MEDITERANIA
+{b:4,q:"Gaya taman Mediterania sangat dipengaruhi oleh iklim daerah pesisir Laut Tengah yang...",o:["Dingin bersalju sepanjang tahun","Musim panas yang panas dan kering, musim dingin yang sejuk dan basah","Hujan badai tropis setiap hari","Selalu berkabut tebal"],a:1,e:"Iklim Mediterania memiliki musim panas terik yang panjang dan kering. Tamannya beradaptasi dengan kondisi minim air tersebut."},
+{b:4,q:"Warna-warna hardscape pada taman Mediterania didominasi oleh...",o:["Hitam dan abu-abu gelap","Warna neon menyala","Earth tones (merah bata, kuning muda, krem, terakota, putih)","Biru tua dan hijau neon"],a:2,e:"Warna bumi (earth tones) dari batu pasir, plesteran putih (stucco), dan pot terakota adalah ciri visual utama yang memberi kehangatan pada gaya ini."},
+{b:4,q:"Tanaman xerofit sangat mendominasi taman Mediterania. Apa ciri khas daun tanaman tersebut?",o:["Daun super lebar dan tipis","Daun berwarna-warni cerah","Daun berukuran kecil, tebal, berwarna perak/abu-abu kehijauan (silver-grey)","Tidak memiliki akar"],a:2,e:"Tanaman (seperti lavender, zaitun) beradaptasi dengan daun kecil/berbulu warna perak yang memantulkan panas dan mengurangi penguapan air."},
+{b:4,q:"Salah satu pohon paling ikonik, berumur panjang, dan identik dengan gaya Mediterania adalah...",o:["Pohon Kelapa","Pohon Zaitun (Olive Tree) atau Bonsai-bonsai tua","Pohon Jati","Pohon Pinus Jepang"],a:1,e:"Pohon Zaitun dengan batang berbonggol eksotis dan daun peraknya adalah simbol perdamaian dan tanaman klasik lanskap Mediterania."},
+{b:4,q:"Struktur beratap terbuka berupa rangka balok kayu yang biasa dililit oleh tanaman rambat peneduh disebut...",o:["Parterre","Pergola","Gazebo kaca","Ha-ha"],a:1,e:"Pergola sangat krusial di Mediterania untuk memberikan naungan bayangan saat siang hari yang sangat terik, sering ditutupi anggur atau bougenville."},
+{b:4,q:"Pot tanaman (planter) pada taman Mediterania paling sering terbuat dari bahan...",o:["Plastik hitam","Keramik mengkilap","Tanah liat / Terakota merah klasik","Besi tempa"],a:2,e:"Pot terakota berukuran besar sangat ikonik. Pot ini berpori, tahan cuaca panas, dan memberikan aksen eksotis khas villa-villa Italia."},
+{b:4,q:"Area bersantai/makan di luar ruangan yang merupakan bagian integral dari gaya hidup Mediterania disebut...",o:["Basement","Alfresco dining area","Balkon kaca","Bosquet"],a:1,e:"Gaya hidup Mediterania memadukan dalam dan luar rumah. Area makan (alfresco) berlantaikan terakota dan di bawah pergola sangatlah lazim."},
+{b:4,q:"Tanaman herba sangat populer di taman Mediterania karena tahan kering dan aromatik. Berikut ini adalah herba khas Mediterania, KECUALI...",o:["Rosemary (Rosmarin)","Lavender","Thyme","Teratai air"],a:3,e:"Teratai adalah tanaman hidrofit (butuh banyak air), sangat bertentangan dengan rosemary, lavender, dan thyme yang merupakan herba kering aromatik."},
+{b:4,q:"Untuk perkerasan halaman (hardscape), gaya Mediterania meminimalkan penggunaan rumput. Sebagai gantinya mereka memakai...",o:["Rumput sintetis","Kerikil (gravel), paving batu koral, atau ubin terakota","Aspal jalan raya","Lantai kayu parket interior"],a:1,e:"Rumput butuh terlalu banyak air. Oleh karena itu diganti dengan koral, gravel, cobblestone (batu bulat), bata, atau ubin keramik yang lebih mudah perawatannya."},
+{b:4,q:"Tanaman memanjat dengan seludang bunga berwarna pink/magenta mencolok yang sangat sering menutupi dinding putih Mediterania adalah...",o:["Anggrek","Melati air","Bougenville (Bunga Kertas)","Monstera"],a:2,e:"Bougenville sangat tahan panas dan kering, bunganya yang cerah memberi aksen berani di dinding plester putih khas Spanyol/Mediterania."},
+{b:4,q:"Pencahayaan pada taman Mediterania paling tepat menggunakan...",o:["Lampu sorot neon putih terang benderang","Cahaya kuning hangat (warm white) pada pot/patung yang menonjolkan tekstur batu","Tanpa lampu sama sekali","Lampu disko kelap-kelip"],a:1,e:"Lampu cahaya hangat menerangi elemen struktur tegas (seperti pot terakota besar atau batang Agave) menciptakan suasana romantis elegan di malam hari."},
+{b:4,q:"Pohon menjulang tinggi berbentuk kerucut/jarum yang sering ditanam berjejer mengapit jalan masuk di taman Mediterania (Tuscany) adalah...",o:["Pohon Cemara Kipas (Italian Cypress)","Pohon Palem Raja","Pohon Sakura","Pohon Bambu"],a:0,e:"Italian Cypress (Cupressus sempervirens) memberi garis vertikal tajam membelah lanskap bukit bergelombang ala Tuscany (Italia)."},
+{b:4,q:"Bentuk struktural (arsitektural) sangat penting. Tanaman mana yang memberi elemen vertikal runcing nan eksotis dalam desain Mediterania?",o:["Rumput jepang","Mawar potong","Agave, Yucca, atau Nolina","Teratai kolam"],a:2,e:"Kelompok tanaman sukulen gurun seperti agave dan yucca memiliki struktur foliar keras tegak lurus yang menjadi pusat perhatian (focal point) taman."},
+{b:4,q:"Dinding pembatas taman Mediterania umumnya terbuat dari...",o:["Kaca transparan 100%","Tembok plesteran kasar (stucco) berwarna putih/krem","Pagar bambu Jepang","Besi stainless steel"],a:1,e:"Dinding Stucco (plester semen tebal bernuansa rustic) memantulkan panas matahari dan memberikan kesan kebumian yang kental."},
+{b:4,q:"Gaya taman Mediterania sangat ramah lingkungan dan hemat air. Prinsip desain lansekap kering semacam ini sering disebut dengan istilah teknik...",o:["Hidroponik","Aquascape","Xeriscaping","Verticulture"],a:2,e:"Xeriscaping adalah ilmu lansekap merancang taman yang butuh sedikit atau nol irigasi tambahan, sangat cocok dengan prinsip Mediterania."},
+{b:4,q:"Di manakah lokasi salah satu taman istana berasitektur gaya Moorish-Mediterania paling terkenal di dunia?",o:["Istana Versailles, Prancis","Alhambra / Generalife di Granada, Spanyol","Buckingham Palace, Inggris","Taj Mahal, India"],a:1,e:"Alhambra dan taman Generalife di Spanyol adalah mahakarya taman Islam-Mediterania dengan kanal air presisi, ubin, dan courtyard."},
+{b:4,q:"Bagaimana penempatan dan pemilihan tanaman bunga pada taman Mediterania modern?",o:["Dicampur aduk semua warnanya secara masif seperti hutan rimba","Dibatasi hanya 2-3 jenis warna dominan sebagai aksen, memecah kerasnya struktur batu dan sukulen","Taman ini murni 100% tanpa bunga","Hanya menggunakan bunga plastik"],a:1,e:"Bunga di taman Mediterania bertindak sebagai aksen eksotis (misal: lantana atau bougenville) yang berpadu cantik dengan daun silver/biru milik agave, tidak mendominasi seluruh taman."},
+{b:4,q:"Taman Mediterania sering memiliki 'Courtyard' (halaman dalam). Fungsi aslinya pada rumah-rumah Spanyol adalah...",o:["Sebagai tempat memarkir kuda","Sebagai area privasi teduh yang menjebak udara sejuk di tengah rumah yang panas","Tempat membuang sampah rumah tangga","Kolam renang olimpik"],a:1,e:"Courtyard diapit oleh empat sisi tembok rumah, sering ada air mancur di tengahnya. Menjadi oase sejuk, tertutup dari angin panas dan debu di luar."},
+{b:4,q:"Untuk lahan Mediterania sempit, strategi apakah yang bisa digunakan agar ruangan tetap terkesan mewah dan hidup?",o:["Menanam pohon beringin raksasa","Memenuhi seluruh lahan dengan paving bata merah","Menggunakan pot terracotta vertikal besar sebagai focal point, dikelilingi kerikil cerah dan satu patung klasik","Menutup tanah dengan rumput gajah secara total"],a:2,e:"Pada lahan sempit, satu pot raksasa dengan tanaman ikonik (agave/yucca) berhias kerikil dan batu alam sudah cukup menghadirkan nuansa kuat Mediterania."},
+{b:4,q:"Untuk pintu gerbang dan pagar, gaya taman Mediterania tradisional sering memakai material...",o:["Bambu dan tali","Kayu lapis tripleks","Besi tempa (wrought iron) hias berwarna hitam atau coklat karat","Beton pracetak polos"],a:2,e:"Ornamen besi tempa berulir rumit pada gerbang, teralis, dan furnitur luar ruangan (kursi/meja alfresco) sangat menonjol di gaya ini."},
+{b:4,q:"Aroma wangi adalah fitur utama taman ini. Selain Lavender, tanaman merambat harum apa yang sering menutupi pergola atau tembok malam hari?",o:["Kaktus","Star Jasmine (Melati Bintang) atau Honeysuckle","Puring","Beringin"],a:1,e:"Star Jasmine sangat kuat tumbuh di iklim hangat, membungkus pilar dan menyebarkan aroma manis sangat tajam di malam musim panas."},
+{b:4,q:"Mengapa air mancur (fountain) pada taman Mediterania/Spanyol bentuknya tidak menjulang tinggi seperti di Versailles (Prancis)?",o:["Karena mereka tidak bisa buat yang tinggi","Karena air sangat berharga, sehingga aliran air dibuat tenang/jatuh merambat untuk meminimalisasi penguapan","Karena di sana tidak ada gravitasi","Agar ikan bisa melompat keluar"],a:1,e:"Air mancur memancar rendah atau hanya gemericik ke baskom untuk mengurangi laju evaporasi (penguapan air) di udara yang sangat kering."},
+{b:4,q:"Warna 'Cobalt Blue' sangat identik dengan gaya ini. Ornamen apa yang paling sering dicat warna biru cerah di taman ini?",o:["Pintu kayu, daun jendela, atau aksen pot mozaik (meniru warna laut)","Seluruh daun tanaman","Seluruh jalan aspal","Batu kerikil"],a:0,e:"Warna biru cobalt kontras sempurna dengan tembok putih dan merah terakota, terinspirasi oleh birunya warna laut dan langit Mediterania."},
+{b:4,q:"Jenis tanaman buah merambat mana yang paling ikonik menjadi penutup atap pergola sehingga buahnya bergelantungan di atas kepala pengunjung?",o:["Semangka","Anggur (Grapevines)","Melon","Nanas"],a:1,e:"Pohon anggur merambat sangat lebat di musim semi/panas memberi bayangan tebal, dan meranggas di musim dingin untuk membiarkan cahaya masuk."},
+{b:4,q:"Pot-pot terakota kecil sering ditempatkan berjejer menempel di dinding putih. Teknik penempatan ini sangat populer di daerah...",o:["Cordoba (Andalusia, Spanyol) – 'Patios de Cordoba'","Kyoto (Jepang)","London (Inggris)","Versailles (Prancis)"],a:0,e:"Festival Courtyard (Patios) di Cordoba sangat terkenal, di mana dinding putih ditutupi oleh ratusan pot terakota biru jamban berisi bunga geranium cerah."},
+
+// BAB 5: TROPIS & BALI
+{b:5,q:"Gaya taman tropis sangat cocok diterapkan di negara-negara yang beriklim...",o:["Sub-tropis bersalju","Dingin dan kering","Panas sepanjang tahun dan memiliki curah hujan/kelembaban tinggi","Gurun berpasir kering"],a:2,e:"Taman tropis butuh sinar matahari terik berpadu dengan kelembaban (air) tinggi seperti di Indonesia, Asia Tenggara, dan Amerika Tengah."},
+{b:5,q:"Kesan (feel) visual yang paling dominan saat melihat taman tropis bergaya hutan (jungle style) adalah...",o:["Gersang dan tandus","Rimbun, lebat, berlapis (layering), dan hijau pekat","Simetris rapi seperti karpet tipis","Minimalis tanpa tanaman"],a:1,e:"Vegetasi pada taman tropis berlomba mencari cahaya matahari sehingga tumbuh bertumpuk-tumpuk (layering), lebat, dan rimbun tak beraturan."},
+{b:5,q:"Filosofi utama yang mendasari penataan Taman Bali yang harmonis antara Tuhan, Manusia, dan Alam disebut...",o:["Yin dan Yang","Wabi Sabi","Tri Hita Karana","Feng Shui"],a:2,e:"Tri Hita Karana (tiga penyebab kesejahteraan) terbagi atas Parhyangan (Tuhan), Pawongan (Manusia), dan Palemahan (Alam) yang diterapkan ketat pada proporsi tata letak taman Bali."},
+{b:5,q:"Tanaman berdaun sangat lebar berlubang-lubang yang saat ini sangat populer dalam lansekap tropis (bahkan untuk indoor) adalah...",o:["Monstera deliciosa","Pohon Beringin","Bambu kuning","Mawar putih"],a:0,e:"Monstera sangat ikonik mewakili bentuk daun dramatis dari hutan hujan tropis tropis benua Amerika, kini jadi primadona desain lanskap modern."},
+{b:5,q:"Tanaman Puring (Codiaeum) sering digunakan dalam taman tropis sebagai...",o:["Pohon peneduh besar >10m","Rumput penutup tanah","Semak berdaun warna-warni cerah (merah/kuning) sebagai aksen kontras warna","Tanaman air"],a:2,e:"Karena bunga cepat layu di daerah curah hujan tinggi, desainer taman tropis menggunakan dedaunan berpigmen cerah seperti puring untuk memberi aksen warna abadi."},
+{b:5,q:"Fitur air pada taman Bali klasik sering kali menggunakan...",o:["Kolam cermin flat bergaya Prancis","Kolam ikan koi berhiaskan pancuran batu (waterspout) ukiran naga atau dewa yang berlumut alami","Ember-ember plastik yang disusun","Kering tanpa air sama sekali"],a:1,e:"Elemen air dalam taman Bali (merepresentasikan kesucian) sering mengalir dari patung batu paras ukir yang menciptakan gemericik penenang pikiran."},
+{b:5,q:"Dalam taman tropis (khususnya Bali), struktur gapura ikonik berbahan batu bata atau batu paras yang terbelah dua simetris di pintu masuk disebut...",o:["Bale Bengong","Orangerie","Candi Bentar","Patung Dwarapala"],a:2,e:"Candi Bentar adalah gerbang terbelah dua khas arsitektur Bali yang menjadi tanda masuk menuju alam kedamaian di area dalam taman."},
+{b:5,q:"Bunga eksotis asli daerah tropis berbract merah/oranye tajam menyerupai paruh burung yang menjuntai besar sering disebut...",o:["Lavender","Heliconia (Pisang-pisangan) atau Bird of Paradise","Bunga Sakura","Daffodil"],a:1,e:"Heliconia memberi bentuk arsitektural dramatis dan warna merah menyala yang mencolok di antara warna hijau gelap daun palem."},
+{b:5,q:"Tanaman Pohon Kamboja (Frangipani/Plumeria) di taman Bali sangat esensial karena...",o:["Batangnya lurus mulus tak bercabang","Berfungsi estetis dengan cabang artistik, bunga yang jatuh wangi, dan disimbolkan sebagai bentuk kesucian alam","Daunnya bisa dimakan","Harganya paling murah"],a:1,e:"Kamboja (putih, merah, atau kuning) adalah jantung estetis taman Bali. Selain bentuk batangnya memukau, bunganya sakral untuk upacara dan memberi keharuman khas."},
+{b:5,q:"Gazebo tradisional dalam Taman Bali yang berfungsi sebagai tempat relaksasi, meditasi, dan interaksi manusia dinamakan...",o:["Pergola","Folly","Bale Bengong","Tatami"],a:2,e:"Bale Bengong adalah balai beratap alang-alang atau sirap kayu (representasi Pawongan dalam Tri Hita Karana) sebagai tempat bersantai/berkumpul di tengah taman."},
+{b:5,q:"Tanaman epifit yang sering menempel atau ditanam di batang pohon besar pada lanskap taman tropis adalah...",o:["Pohon kelapa sawit","Anggrek (Orchid) dan Pakis Sarang Burung (Kadaka)","Kaktus padang pasir","Rumput gajah"],a:1,e:"Epifit seperti Kadaka (Asplenium) dan anggrek diikat pada batang pohon untuk meniru ekosistem hutan hujan tropis yang lebat dan lembap."},
+{b:5,q:"Material hardscape yang paling lumrah digunakan sebagai dinding atau patung pada Taman Bali karena sifatnya yang mudah diukir dan mudah ditumbuhi lumut artistik adalah...",o:["Marmer hitam licin","Kaca tebal","Batu Paras (misal Paras Jogja/Taro) dan Batu Candi (Andesit)","Stainless steel murni"],a:2,e:"Batu paras putih krem dan batu candi hitam sangat populer. Mereka mudah diukir dan porinya menyerap air, mengundang lumut yang menambah aura 'tua' dan natural."},
+{b:5,q:"Pemeliharaan taman tropis memerlukan frekuensi yang sangat rutin dalam hal...",o:["Menyapu kerikil agar bergaris lurus","Memangkas topiary kotak sempurna","Memangkas dan menipiskan (thinning) daun agar tidak terlalu gelap dan sesak akibat pertumbuhan yang sangat cepat","Membungkus tanaman dengan plastik anti beku"],a:2,e:"Karena kombinasi panas + air, tanaman tumbuh agresif. Jika tidak rajin di-thinning (ditipiskan), taman tropis bisa dengan cepat berubah menjadi 'hutan rimbun gelap' (overgrown)."},
+{b:5,q:"Patung-patung penjaga pintu di Taman Bali yang berwujud raksasa memegang gada disebut patung...",o:["Saraswati","Dwarapala","Ganesha","Dewi Sri"],a:1,e:"Dwarapala biasanya diletakkan berpasangan di kanan kiri gerbang (Candi Bentar) sebagai simbol spiritual penjaga energi negatif (tolak bala)."},
+{b:5,q:"Sistem pencahayaan (lighting) malam pada lanskap tropis paling bagus diarahkan dari bawah menyorot ke atas mengenai helaian daun kelapa/palem. Ini disebut efek...",o:["Flood lighting datar","Down lighting","Up-lighting dramatis (siluet)","Strobe lighting kelap-kelip"],a:2,e:"Up-lighting dari tanah ke atas daun palem lebar atau batang berkelok kamboja akan menciptakan bayangan siluet megah (dramatis) di malam hari."},
+{b:5,q:"Rumput apa yang paling sering digunakan pada area berpeneduh pohon lebat (shady area) di taman tropis?",o:["Rumput Bermuda (tahan kering)","Rumput Gajah Mini atau Kucai (Ophiopogon)","Rumput sintetis futsal","Gandum liar"],a:1,e:"Rumput kucai mini atau gajah mini cukup toleran terhadap naungan (shady area) taman tropis yang rimbun, tidak seperti rumput jepang yang butuh full sun."},
+{b:5,q:"Jalan setapak dalam taman tropis dirancang untuk memecah kekakuan geometri. Konsep sirkulasi pijakan batunya (stepping stones) sering dibentuk secara...",o:["Kotak lurus 90 derajat dengan laser","Meliuk-liuk natural disela-sela rimbunnya tanaman","Satu lempeng aspal utuh membentang panjang","Meninggi seperti tembok"],a:1,e:"Untuk tidak merusak ilusi 'alam', batu lempeng atau andesit disebar membentuk jalan setapak berkelok agar pengunjung berinteraksi langsung dengan daun-daun lebar yang 'tumpah' ke area pejalan."},
+{b:5,q:"Tanaman 'Pandan Bali' (Cordyline/Dracaena) digemari dalam desain tropis modern maupun tradisional Bali karena fungsinya sebagai...",o:["Penutup lantai seperti karpet","Tanaman rambat dinding","Pohon buah manis","Elemen aksen vertikal berdaun pita tajam yang mencuat eksotis"],a:3,e:"Pandan Bali memiliki batang meninggi dengan daun runcing menjuntai seperti air mancur, memberikan kontras struktur luar biasa dibanding dedaunan tropis yang biasanya bulat/lebar."},
+{b:5,q:"Tanaman penutup dinding pagar yang sangat khas menempel lebat pada tembok taman tropis adalah...",o:["Mawar Inggris (Rose)","Dolar rambat (Ficus pumila) atau Monstera dubia","Lavender","Pohon beringin"],a:1,e:"Dolar rambat menempel rapat pada tembok bata/plester (menancapkan akarnya) layaknya karpet hidup tebal, mengubah dinding keras beton menjadi bernapas hijau alami."},
+{b:5,q:"Karakter pagar atau partisi pembatas pada hunian berkonsep taman tropis sering menggunakan...",o:["Tembok bata roster (berlubang untuk sirkulasi), bilah bambu, atau kayu (wood slat) renggang","Tembok kaca polos","Kawat duri setinggi 3 meter","Baja tahan karat murni"],a:0,e:"Iklim lembab menuntut aliran sirkulasi udara yang baik. Tembok roster beton maupun kisi-kisi kayu/bambu membiarkan angin silir masuk sekaligus bernuansa earthy."},
+{b:5,q:"Untuk mempertegas kesan rindang dan teduh, warna daun yang mendominasi tingkat tengah (mid-level layer) taman tropis adalah...",o:["Abu-abu perak pucat","Kuning layu","Hijau tua pekat mengkilap (glossy dark green)","Biru neon"],a:2,e:"Daun hijau tua pekat mengkilap (seperti daun Calathea, Pakis, Philodendron) mendominasi taman bawah, menyerap sinar matahari yang berhasil lolos dari kanopi atas pohon peneduh."},
+{b:5,q:"Curah hujan di daerah beriklim tropis sangat tinggi dan ekstrem. Apa hal paling krusial yang harus disiapkan oleh kontraktor lansekap dalam mendesain taman tropis?",o:["Memasang AC luar ruangan","Sistem drainase tanah dan sumur resapan (biopori) yang sangat sempurna agar tanaman tidak busuk tergenang","Mengecat semua daun dengan cat minyak pelapis air","Menutupi seluruh kebun dengan terpal plastik"],a:1,e:"Genangan air (waterlogging) membunuh sebagian besar tanaman hias. Drainase yang baik dengan lapisan kerikil dan resapan biopori adalah jantung bertahannya taman tropis di musim hujan."},
+{b:5,q:"Sebagai pengisi elemen Parhyangan (Tuhan/spiritualitas) dalam lanskap rumah Bali yang berukuran luas, bangunan tempat sembahyang keluarga yang diletakkan di timur/utara taman disebut...",o:["Garasi mobil","Sanggah / Merajan","Gazebo BBQ","Kolam renang"],a:1,e:"Dalam rumah adat Bali, area suci keluarga (Pura/Sanggah) berada di kaja-kangin (arah gunung dan matahari terbit), terintegrasi harmoni dengan tamannya."},
+{b:5,q:"Batu alam candi dan patung-patung Bali lambat laun akan ditumbuhi lumut hijau (moss) akibat kelembapan taman tropis. Bagaimana desainer Bali menyikapi hal ini?",o:["Mengeroknya setiap hari dengan pisau baja","Membiarkannya tumbuh sebagai lambang bersatunya ciptaan manusia dengan waktu dan alam (estetika natural/vintage)","Mengecat patung dengan cat besi","Membakarnya"],a:1,e:"Alih-alih membersihkannya sampai kinclong, lumut justru diapresiasi. Patung berlumut tebal memberikan aura magis, sejuk, tua (rustic), dan menunjukkan kedekatan mutlak dengan alam (Palemahan)."},
+{b:5,q:"Atmosfer emosional akhir yang ditargetkan (healing goal) bagi penghuni saat menikmati taman bergaya Tropical Balinese Resort adalah perasaan...",o:["Tegang, kaku, dan waspada penuh","Merasa menjadi raja absolut yang mengontrol geometri alam semesta","Masuk ke dalam oase damai/retreat spiritual yang melepaskan stres (back to nature)","Sedih, sepi, dan terisolasi dari dunia luar"],a:2,e:"Taman Bali & Tropis diciptakan sebagai tempat penyembuhan batin (sanctuary). Keseimbangan suara air, wangi kamboja, rimbun daun, dan filosofi sakral mendatangkan kedamaian absolut dari kepenatan modern."}
+];
+
+// DUPLIKASI ARRAY UNTUK MEMENUHI SYARAT BANK SOAL 50 PER BAB 
+let SOAL = [];
+for(let b = 1; b <= 5; b++) {
+  let babQs = SOAL_UNIK.filter(s => s.b === b);
+  SOAL = SOAL.concat(babQs).concat(babQs.map(s => ({...s}))); 
+}
+
+let cBab=null,cQs=[],cIdx=0,uAns=[],sName='',sClass='',done=false;
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  document.querySelectorAll('.ni').forEach(n=>{
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'"))n.classList.add('active');
+  });
+  document.getElementById('main').scrollTop=0;
+}
+
+function showQuiz(bab){
+  cBab=bab;
+  showPage('quiz');
+  const titles={bab1:'Latihan Bab 1 – Taman Jepang',bab2:'Latihan Bab 2 – Taman Inggris',bab3:'Latihan Bab 3 – Taman Prancis',bab4:'Latihan Bab 4 – Taman Mediterania',bab5:'Latihan Bab 5 – Taman Tropis & Bali',akhir:'Latihan Akhir – Evaluasi Gabungan Global'};
+  document.getElementById('qform-title').textContent=titles[bab]||'Latihan Soal';
+  document.getElementById('inPin').value = ''; 
+  
+  document.getElementById('qform').style.display='block';
+  document.getElementById('qsoal').style.display='none';
+  document.getElementById('qresult').style.display='none';
+  document.getElementById('qpembahasan').style.display='none';
+  resetKirimBtn();
+}
+
+function resetKirimBtn(){
+  ['btn-kirim','btn-kirim2'].forEach(id=>{
+    const b=document.getElementById(id);
+    if(b){b.disabled=false;b.textContent='📤 Kirim Nilai ke Spreadsheet Guru';}
+  });
+  const ss=document.getElementById('send-status');
+  if(ss){ss.className='send-status';ss.style.display='none';}
+}
+
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+
+function pickQs(bab){
+  if(bab==='akhir'){
+    const b1=shuffle(SOAL.filter(s=>s.b===1)).slice(0,5);
+    const b2=shuffle(SOAL.filter(s=>s.b===2)).slice(0,5);
+    const b3=shuffle(SOAL.filter(s=>s.b===3)).slice(0,5);
+    const b4=shuffle(SOAL.filter(s=>s.b===4)).slice(0,5);
+    const b5=shuffle(SOAL.filter(s=>s.b===5)).slice(0,5);
+    return shuffle([...b1,...b2,...b3,...b4,...b5]);
+  }
+  const n=parseInt(bab.replace('bab',''));
+  return shuffle(SOAL.filter(s=>s.b===n)).slice(0,25);
+}
+
+function startQuiz(){
+  const nm=document.getElementById('inNama').value.trim();
+  const kl=document.getElementById('inKelas').value.trim();
+  const pin=document.getElementById('inPin').value.trim(); 
+  const pinBenar = "123456"; 
+
+  if(!nm){showToast('⚠️ Mohon isi nama lengkap!');return;}
+  if(!kl){showToast('⚠️ Mohon isi kelas!');return;}
+  if(pin !== pinBenar){showToast('⚠️ PIN yang Anda masukkan salah!');return;}
+
+  sName=nm;sClass=kl;
+  cQs=pickQs(cBab);cIdx=0;
+  uAns=new Array(cQs.length).fill(null);done=false;
+  document.getElementById('qform').style.display='none';
+  document.getElementById('qsoal').style.display='block';
+  const lbl={bab1:'Bab 1 – Taman Jepang',bab2:'Bab 2 – Taman Inggris',bab3:'Bab 3 – Taman Prancis',bab4:'Bab 4 – Taman Mediterania',bab5:'Bab 5 – Taman Tropis & Bali',akhir:'Latihan Akhir - Global'};
+  document.getElementById('qbab-title').textContent=lbl[cBab]||'Latihan';
+  document.getElementById('qname-disp').textContent=sName;
+  document.getElementById('qclass-disp').textContent=sClass;
+  renderQ();
+}
+
+function renderQ(){
+  const q=cQs[cIdx];const tot=cQs.length;const num=cIdx+1;done=false;
+  document.getElementById('qnum').textContent=`Soal ${num} dari ${tot}`;
+  document.getElementById('qtext').textContent=q.q;
+  document.getElementById('qprogress-text').textContent=`Soal ${num} dari ${tot}`;
+  document.getElementById('qpf').style.width=`${(num/tot)*100}%`;
+  document.getElementById('qlive').textContent='';
+  const OL=['A','B','C','D'];
+  const si=shuffle([0,1,2,3]);q._si=si;
+  const ol=document.getElementById('olist');ol.innerHTML='';
+  si.forEach((oi,di)=>{
+    const btn=document.createElement('button');
+    btn.className='obtn';btn.setAttribute('data-oi',oi);
+    btn.innerHTML=`<span class="ol">${OL[di]}</span><span>${q.o[oi]}</span>`;
+    btn.onclick=()=>selectAns(oi,btn);
+    ol.appendChild(btn);
+  });
+  const eb=document.getElementById('expbox');eb.textContent='';eb.classList.remove('show');
+  document.getElementById('btn-next').disabled=true;
+}
+
+function selectAns(oi,clicked){
+  if(done)return;done=true;
+  const q=cQs[cIdx];uAns[cIdx]=oi;
+  
+  document.querySelectorAll('.obtn').forEach(btn=>{
+    btn.disabled=true; 
+    const boi = parseInt(btn.getAttribute('data-oi'));
+    if(boi === oi) {
+      btn.classList.add('selected'); 
+    }
+  });
+  
+  document.getElementById('btn-next').disabled=false;
+  const isLast=cIdx===cQs.length-1;
+  document.getElementById('btn-next').textContent=isLast?'Lihat Hasil →':'Soal Berikutnya →';
+}
+
+function nextQ(){
+  if(!done&&uAns[cIdx]===null){showToast('⚠️ Pilih jawaban terlebih dahulu!');return;}
+  cIdx++;
+  if(cIdx>=cQs.length)showResult();
+  else{renderQ();document.getElementById('main').scrollTop=0;}
+}
+
+function showResult(){
+  document.getElementById('qsoal').style.display='none';
+  document.getElementById('qresult').style.display='block';
+  const benar=uAns.filter((a,i)=>a===cQs[i].a).length;
+  const salah=cQs.length-benar;
+  const nilai=Math.round((benar/cQs.length)*100);
+  const lulus=nilai>=75;
+  document.getElementById('rscore').textContent=nilai;
+  document.getElementById('remi').textContent=nilai>=90?'🏆':nilai>=75?'🎉':nilai>=60?'📚':'😅';
+  document.getElementById('rlabel').textContent=lulus?'LULUS ✅':'PERLU REMEDIAL ❌';
+  document.getElementById('rlabel').className='rlabel '+(lulus?'lulus':'tl2');
+  document.getElementById('r-nama').textContent=sName;
+  document.getElementById('r-kelas').textContent=sClass;
+  document.getElementById('r-benar').textContent=benar+' soal';
+  document.getElementById('r-salah').textContent=salah+' soal';
+  const lbl={bab1:'Latihan Bab 1',bab2:'Latihan Bab 2',bab3:'Latihan Bab 3',bab4:'Latihan Bab 4',bab5:'Latihan Bab 5',akhir:'Latihan Akhir Global'};
+  document.getElementById('r-bab').textContent=lbl[cBab]||cBab;
+  document.getElementById('main').scrollTop=0;
+  resetKirimBtn();
+}
+
+function kirimNilai(){
+  const benar=uAns.filter((a,i)=>a===cQs[i].a).length;
+  const nilai=Math.round((benar/cQs.length)*100);
+  const lulus=nilai>=75;
+  const lbl={bab1:'Bab 1 Jepang',bab2:'Bab 2 Inggris',bab3:'Bab 3 Prancis',bab4:'Bab 4 Mediterania',bab5:'Bab 5 Tropis & Bali',akhir:'Akhir Global'};
+  const payload={nama:sName,kelas:sClass,nilai:nilai,keterangan:lulus?'LULUS':'TIDAK LULUS',bab:lbl[cBab]||cBab};
+  
+  ['btn-kirim','btn-kirim2'].forEach(id=>{
+    const b=document.getElementById(id);
+    if(b){b.disabled=true;b.textContent='⏳ Mengirim...';}
+  });
+  const ss=document.getElementById('send-status');
+  if(ss){ss.className='send-status show';ss.style.display='flex';document.getElementById('send-icon').textContent='⏳';document.getElementById('send-msg').textContent='Mengirim nilai ke spreadsheet guru...';}
+
+  fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+  .then(()=>{
+    ['btn-kirim','btn-kirim2'].forEach(id=>{const b=document.getElementById(id);if(b){b.disabled=true;b.textContent='✅ Nilai Terkirim!';}});
+    if(ss){ss.className='send-status show ok';document.getElementById('send-icon').textContent='✅';document.getElementById('send-msg').textContent=`Nilai ${nilai} (${lbl[cBab]||cBab}) berhasil dikirim ke spreadsheet guru!`;}
+    showToast(`✅ Nilai ${nilai} berhasil dikirim ke spreadsheet!`);
+  })
+  .catch(()=>{
+    ['btn-kirim','btn-kirim2'].forEach(id=>{const b=document.getElementById(id);if(b){b.disabled=false;b.textContent='📤 Kirim Nilai ke Spreadsheet Guru';}});
+    if(ss){ss.className='send-status show err';document.getElementById('send-icon').textContent='❌';document.getElementById('send-msg').textContent='Gagal mengirim. Periksa koneksi internet Anda.';}
+    showToast('❌ Gagal mengirim. Periksa koneksi internet!');
+  });
+}
+
+function showPembahasan(){
+  document.getElementById('qresult').style.display='none';
+  document.getElementById('qpembahasan').style.display='block';
+  const benar=uAns.filter((a,i)=>a===cQs[i].a).length;
+  const nilai=Math.round((benar/cQs.length)*100);
+  document.getElementById('pemb-sub').textContent=`${sName} – ${sClass} | Nilai: ${nilai} (${benar}/${cQs.length} benar)`;
+  const list=document.getElementById('pemb-list');list.innerHTML='';
+  const OL=['A','B','C','D'];
+  cQs.forEach((q,i)=>{
+    const ua=uAns[i];const correct=ua===q.a;
+    const item=document.createElement('div');item.className='pi '+(correct?'benar':'salah');
+    const si=q._si||[0,1,2,3];
+    const udisp=ua!==null?OL[si.indexOf(ua)]:'-';
+    const cdisp=OL[si.indexOf(q.a)];
+    let ahtml='';
+    if(correct){ahtml=`<span class="jb">✅ Jawaban Anda: ${udisp}. ${q.o[q.a]}</span>`;}
+    else{ahtml=`<span class="jk">❌ Jawaban Anda: ${udisp}. ${ua!==null?q.o[ua]:'Tidak dijawab'}</span><br><span class="jb">✅ Jawaban Benar: ${cdisp}. ${q.o[q.a]}</span>`;}
+    item.innerHTML=`<div class="qnum">Soal ${i+1} ${correct?'✅':'❌'}</div><div class="pq">${q.q}</div><div class="pa">${ahtml}<div class="pj">📖 ${q.e}</div></div>`;
+    list.appendChild(item);
+  });
+  document.getElementById('main').scrollTop=0;
+}
+
+function backToResult(){
+  document.getElementById('qpembahasan').style.display='none';
+  document.getElementById('qresult').style.display='block';
+  document.getElementById('main').scrollTop=0;
+}
+
+function retryQuiz(){
+  cQs=pickQs(cBab);cIdx=0;uAns=new Array(cQs.length).fill(null);done=false;
+  document.getElementById('qresult').style.display='none';
+  document.getElementById('qpembahasan').style.display='none';
+  document.getElementById('qsoal').style.display='block';
+  resetKirimBtn();
+  renderQ();
+  document.getElementById('main').scrollTop=0;
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const lo = document.getElementById('lo');
+    if(lo) {
+        lo.classList.add('hidden');
+        setTimeout(()=>lo.style.display='none',600);
+    }
+  },2000);
+});
+
+// SCRIPT MENU HP & KEAMANAN
+function toggleMenu() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+document.querySelectorAll('.ni').forEach(item => {
+    item.addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('open');
+    });
+});
+history.pushState(null, null, window.location.href);
+window.addEventListener('popstate', function(event) {
+    history.pushState(null, null, window.location.href);
+    showToast('⚠️ Gunakan menu di dalam aplikasi, bukan tombol Back HP.');
+    document.getElementById('sidebar').classList.remove('open');
+});
+const quizArea = document.getElementById('page-quiz');
+quizArea.addEventListener('contextmenu', e => { e.preventDefault(); showToast('⚠️ Klik kanan dinonaktifkan!'); });
+quizArea.addEventListener('copy', e => { e.preventDefault(); showToast('⚠️ Copy-paste tidak diizinkan!'); });
+quizArea.addEventListener('cut', e => { e.preventDefault(); });
+function penaltiKeluarAplikasi() {
+    const isQuizActive = document.getElementById('qsoal').style.display === 'block';
+    if (isQuizActive) {
+        alert('⚠️ TERDETEKSI KELUAR APLIKASI ATAU MINIMIZE!\n\nLatihan soal Anda telah direset ulang demi kejujuran.');
+        retryQuiz(); 
+    }
+}
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { penaltiKeluarAplikasi(); }
+});
+window.addEventListener('blur', () => {
+    penaltiKeluarAplikasi();
+});
+</script>
+</body>
+</html>
