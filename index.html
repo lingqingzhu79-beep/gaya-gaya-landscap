@@ -605,7 +605,9 @@ body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-heigh
 <!-- QUIZ PAGE -->
 <div id="page-quiz" class="page">
 <div class="qc">
- <div class="sfc">
+  <div id="qform">
+    <div class="sh"><div class="ln"></div><div><h2 id="qform-title">Latihan</h2><p>Isi identitas dan PIN bab dari guru untuk memulai</p></div></div>
+    <div class="sfc">
       <h3>👤 Identitas Siswa</h3>
       <div class="fg">
         <label>Kelas</label>
@@ -744,9 +746,8 @@ async function syncPinsFromSheet(showNotif = false) {
   }
 }
 
-window.addEventListener('load', () => {
-  syncPinsFromSheet(false);
-  let DATA_SISWA = {};
+// ===== DATA SISWA (DROPDOWN KELAS & NAMA) =====
+let DATA_SISWA = {};
 
 async function loadDataSiswa() {
   const selKelas = document.getElementById('inKelas');
@@ -790,8 +791,8 @@ function onKelasChange() {
 }
 
 window.addEventListener('load', () => {
+  syncPinsFromSheet(false);
   loadDataSiswa();
-});
 });
 
 const BAB_NAMES={
@@ -1001,7 +1002,7 @@ const SOAL_ESAY=[
 let cBab=null,cQs=[],cEsay=[],cIdx=0,uAns=[],eAns=[],sName='',sClass='',done=false;
 let quizTab='pg',cheatCount=0,lastCheatTime=0,isModalOpen=false;
 let bsBab='all',bsType='all',bsUnlocked=false;
-let sedangMengirim=false; // Pengaman anti-double submit
+let sedangMengirim=false;
 
 function isQuizActive(){
   const pg=document.getElementById('page-quiz');
@@ -1063,6 +1064,7 @@ function showQuiz(bab){
   updateCheatBadge();
   resetKirimBtn();
   syncPinsFromSheet(false);
+  loadDataSiswa();
 }
 
 function resetKirimBtn(){
@@ -1087,8 +1089,8 @@ async function startQuiz(){
   const btn = document.getElementById('btn-start-quiz');
   const defaultBtnHtml = '🚀 Mulai Latihan Soal (25 PG + 10 Esay)';
 
-  if(!nm){ showToast('⚠️ Mohon isi nama lengkap!'); return; }
-  if(!kl){ showToast('⚠️ Mohon isi kelas!'); return; }
+  if(!kl){ showToast('⚠️ Mohon pilih kelas terlebih dahulu!'); return; }
+  if(!nm){ showToast('⚠️ Mohon pilih nama lengkap!'); return; }
   if(!pin){ showToast('⚠️ Mohon masukkan PIN latihan bab!'); pinInput.focus(); return; }
 
   if(btn){
@@ -1247,17 +1249,14 @@ function showResult(){
   resetKirimBtn();
 }
 
-// ===== KIRIM NILAI + 10 ESAY + VALIDASI + ANTI-DOUBLE SUBMIT =====
 function kirimNilai(){
-  if(sedangMengirim) return; // Cegah klik ganda
+  if(sedangMengirim) return;
 
-  // 1. VALIDASI WAJIB ISI 10 JAWABAN ESAY
   const daftarEsay = [];
   for(let i=0; i<10; i++){
     const isi = (eAns[i] || '').trim();
     if(!isi){
       showToast(`⚠️ Jawaban Esay nomor ${i+1} wajib diisi sebelum mengirim!`);
-      // Kembali ke layar soal pada tab Esay & fokus ke kotak yang kosong
       document.getElementById('qresult').style.display='none';
       document.getElementById('qpembahasan').style.display='none';
       document.getElementById('qsoal').style.display='block';
@@ -1272,21 +1271,19 @@ function kirimNilai(){
     daftarEsay.push(isi);
   }
 
-  // 2. KUNCI TOMBOL (ANTI-DOUBLE SUBMIT)
   sedangMengirim = true;
   const benar=uAns.filter((a,i)=>a===cQs[i].a).length;
   const nilai=Math.round((benar/cQs.length)*100);
   const lulus=nilai>=75;
   const lbl={bab1:'Bab 1 Jepang',bab2:'Bab 2 Inggris',bab3:'Bab 3 Prancis',bab4:'Bab 4 Mediterania',bab5:'Bab 5 Tropis & Bali'};
 
-  // 3. SIAPKAN PAYLOAD LENGKAP DENGAN 10 JAWABAN ESAY
   const payload={
     nama:sName,
     kelas:sClass,
     nilai:nilai,
     keterangan:lulus?'LULUS':'TIDAK LULUS',
     bab:lbl[cBab]||cBab,
-    esay:daftarEsay, // Array berisi 10 jawaban esay
+    esay:daftarEsay,
     esay1:daftarEsay[0],
     esay2:daftarEsay[1],
     esay3:daftarEsay[2],
@@ -1312,7 +1309,6 @@ function kirimNilai(){
   }
 
   try{
-    // Jangan set header Content-Type: application/json agar tidak terkena blokir CORS di Apps Script
     fetch(GAS_URL,{
       method:'POST',
       mode:'no-cors',
@@ -1403,7 +1399,6 @@ function retryQuiz(){
   document.getElementById('main').scrollTop=0;
 }
 
-// ===== BANK SOAL (PIN GATE + PENGATURAN PIN + PREVIEW + TXT DOWNLOAD) =====
 function updateBankSoalGate(){
   const lock=document.getElementById('bs-lock');
   const content=document.getElementById('bs-content');
