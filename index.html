@@ -74,6 +74,21 @@ body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-heigh
 .st{font-size:.86rem;color:var(--gray700);line-height:1.6;padding-top:4px}
 .qc{padding:28px 36px;max-width:820px}
 
+/* ====== ANIMASI SPINNER LOADING TOMBOL ====== */
+.btn-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spinBtn 0.7s linear infinite;
+  vertical-align: middle;
+}
+@keyframes spinBtn {
+  to { transform: rotate(360deg); }
+}
+
 /* ====== ANTI COPY PASTE & ANTI SCREENSHOT UNTUK AREA KUIS ====== */
 #page-quiz #qsoal, #page-quiz #qsoal *:not(textarea):not(input) {
   -webkit-touch-callout: none;
@@ -471,13 +486,60 @@ body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-heigh
         <label>PIN Bank Soal</label>
         <input type="password" id="bsPinInput" placeholder="Masukkan PIN Bank Soal..." autocomplete="off" onkeydown="if(event.key==='Enter')unlockBankSoal()">
       </div>
-      <button class="btn btn-p" onclick="unlockBankSoal()" style="width:100%;justify-content:center;">🔓 Buka Bank Soal</button>
+      <button id="btn-unlock-bs" class="btn btn-p" onclick="unlockBankSoal()" style="width:100%;justify-content:center;">🔓 Buka Bank Soal</button>
     </div>
 
     <div id="bs-content" style="display:none;">
-      <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
-        <button class="btn btn-o" onclick="lockBankSoal(false)" style="padding:7px 14px;font-size:.8rem;">🔒 Kunci Kembali Bank Soal</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <a href="https://script.google.com/macros/s/AKfycbwxfrXZjZSjPznWPmiHCypkNKLdPJbiUBu-eAPRLboJNhWZKV2Bxb5CWJF2DkletxD1Lw/exec"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn-s" style="text-decoration:none;padding:8px 16px;font-size:.82rem;">
+          📊 Lihat Hasil Nilai (Google Sheet)
+        </a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-g" onclick="togglePinPanel()" style="padding:8px 14px;font-size:.8rem;">🔑 Ganti Password / PIN</button>
+          <button class="btn btn-o" onclick="lockBankSoal(false)" style="padding:8px 14px;font-size:.8rem;">🔒 Kunci Kembali Bank Soal</button>
+        </div>
       </div>
+
+      <!-- PANEL GANTI PASSWORD / PIN -->
+      <div id="pin-manager-panel" class="sfc" style="display:none;margin-bottom:18px;">
+        <h3>🔑 Pengaturan Password / PIN (Bank Soal & Latihan per Bab)</h3>
+        <p style="font-size:.82rem;color:var(--gray600);line-height:1.55;margin-bottom:14px;">
+          Ubah PIN untuk masing-masing menu di bawah ini. Perubahan tersimpan otomatis di browser perangkat ini dan disinkronkan ke Google Sheets agar berlaku di semua HP siswa.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
+          <div class="fg" style="margin-bottom:0;">
+            <label>PIN Latihan Bab 1 (Jepang)</label>
+            <input type="text" id="setPinBab1" placeholder="PIN Bab 1">
+          </div>
+          <div class="fg" style="margin-bottom:0;">
+            <label>PIN Latihan Bab 2 (Inggris)</label>
+            <input type="text" id="setPinBab2" placeholder="PIN Bab 2">
+          </div>
+          <div class="fg" style="margin-bottom:0;">
+            <label>PIN Latihan Bab 3 (Prancis)</label>
+            <input type="text" id="setPinBab3" placeholder="PIN Bab 3">
+          </div>
+          <div class="fg" style="margin-bottom:0;">
+            <label>PIN Latihan Bab 4 (Mediterania)</label>
+            <input type="text" id="setPinBab4" placeholder="PIN Bab 4">
+          </div>
+          <div class="fg" style="margin-bottom:0;">
+            <label>PIN Latihan Bab 5 (Tropis & Bali)</label>
+            <input type="text" id="setPinBab5" placeholder="PIN Bab 5">
+          </div>
+          <div class="fg" style="margin-bottom:0;">
+            <label>PIN Menu Bank Soal</label>
+            <input type="text" id="setPinBankSoal" placeholder="PIN Bank Soal">
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+          <button id="btn-save-pin" class="btn btn-p" onclick="savePinConfig()">💾 Simpan Password Baru</button>
+          <button id="btn-reset-pin" class="btn btn-o" onclick="resetPinConfig()">🔄 Reset ke Password Default</button>
+        </div>
+      </div>
+
       <div class="bs-stats">
         <div class="bs-stat"><div class="v" id="bs-stat-pg">125</div><div class="l">Soal Pilihan Ganda (a–e)</div></div>
         <div class="bs-stat"><div class="v" id="bs-stat-esay">50</div><div class="l">Soal Esay (10/bab)</div></div>
@@ -552,7 +614,7 @@ body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-heigh
       <div class="fg"><label>Kelas</label><input type="text" id="inKelas" placeholder="Contoh: XI DPIB A" autocomplete="off"></div>
       <div class="fg"><label>PIN Latihan Bab</label><input type="password" id="inPin" placeholder="Masukkan PIN khusus bab dari guru..." autocomplete="off" onkeydown="if(event.key==='Enter')startQuiz()"></div>
     </div>
-    <button class="btn btn-p" onclick="startQuiz()" style="width:100%;justify-content:center;font-size:.97rem;padding:13px;">🚀 Mulai Latihan Soal (25 PG + 10 Esay)</button>
+    <button id="btn-start-quiz" class="btn btn-p" onclick="startQuiz()" style="width:100%;justify-content:center;font-size:.97rem;padding:13px;">🚀 Mulai Latihan Soal (25 PG + 10 Esay)</button>
   </div>
   <div id="qsoal" style="display:none">
     <div class="qh">
@@ -634,7 +696,7 @@ body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-heigh
 const GAS_URL='https://script.google.com/macros/s/AKfycbwxfrXZjZSjPznWPmiHCypkNKLdPJbiUBu-eAPRLboJNhWZKV2Bxb5CWJF2DkletxD1Lw/exec';
 
 // ===== KONFIGURASI PIN (BERBEDA TIAP BAB & BANK SOAL) =====
-const PIN_CONFIG={
+const DEFAULT_PIN_CONFIG={
   bab1:'101101',
   bab2:'202202',
   bab3:'303303',
@@ -642,6 +704,39 @@ const PIN_CONFIG={
   bab5:'505505',
   banksoal:'998877'
 };
+
+function loadPinConfig(){
+  try{
+    const saved=localStorage.getItem('landscaping_pin_config');
+    if(saved) return {...DEFAULT_PIN_CONFIG, ...JSON.parse(saved)};
+  }catch(e){}
+  return {...DEFAULT_PIN_CONFIG};
+}
+
+let PIN_CONFIG=loadPinConfig();
+
+// ===== SINKRONISASI PIN OTOMATIS DARI GOOGLE SHEETS =====
+async function syncPinsFromSheet(showNotif = false) {
+  try {
+    const res = await fetch(`${GAS_URL}?action=getPins&t=${Date.now()}`);
+    if (!res.ok) throw new Error('Network error');
+    const json = await res.json();
+    if (json && json.status === 'ok' && json.pins) {
+      PIN_CONFIG = { ...DEFAULT_PIN_CONFIG, ...json.pins };
+      try {
+        localStorage.setItem('landscaping_pin_config', JSON.stringify(PIN_CONFIG));
+      } catch (e) {}
+      if (bsUnlocked) fillPinInputs();
+      if (showNotif) showToast('🔄 PIN berhasil disinkronkan dari Google Sheets!');
+    }
+  } catch (err) {
+    if (showNotif) showToast('⚠️ Gagal mengambil PIN terbaru dari server (pakai cache lokal).');
+  }
+}
+
+window.addEventListener('load', () => {
+  syncPinsFromSheet(false);
+});
 
 const BAB_NAMES={
   1:'Bab 1 – Taman Jepang',
@@ -910,6 +1005,7 @@ function showQuiz(bab){
   cheatCount=0;
   updateCheatBadge();
   resetKirimBtn();
+  syncPinsFromSheet(false);
 }
 
 function resetKirimBtn(){
@@ -925,32 +1021,58 @@ function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.fl
 function pickQs(bab){ const n=parseInt(bab.replace('bab',''),10); return shuffle(SOAL.filter(s=>s.b===n)).slice(0,25); }
 function pickEsay(bab){ const n=parseInt(bab.replace('bab',''),10); return SOAL_ESAY.filter(s=>s.b===n).slice(0,10); }
 
-function startQuiz(){
-  const nm=document.getElementById('inNama').value.trim();
-  const kl=document.getElementById('inKelas').value.trim();
-  const pin=document.getElementById('inPin').value.trim();
-  const pinBenar=PIN_CONFIG[cBab];
+async function startQuiz(){
+  const nm = document.getElementById('inNama').value.trim();
+  const kl = document.getElementById('inKelas').value.trim();
+  const pinInput = document.getElementById('inPin');
+  const pin = pinInput.value.trim();
+  const btn = document.getElementById('btn-start-quiz');
+  const defaultBtnHtml = '🚀 Mulai Latihan Soal (25 PG + 10 Esay)';
 
-  if(!nm){showToast('⚠️ Mohon isi nama lengkap!');return;}
-  if(!kl){showToast('⚠️ Mohon isi kelas!');return;}
-  if(!pinBenar || pin!==pinBenar){showToast('⚠️ PIN untuk latihan bab ini salah!');return;}
+  if(!nm){ showToast('⚠️ Mohon isi nama lengkap!'); return; }
+  if(!kl){ showToast('⚠️ Mohon isi kelas!'); return; }
+  if(!pin){ showToast('⚠️ Mohon masukkan PIN latihan bab!'); pinInput.focus(); return; }
 
-  sName=nm;sClass=kl;
-  cQs=pickQs(cBab);
-  cEsay=pickEsay(cBab);
-  cIdx=0;
-  uAns=new Array(cQs.length).fill(null);
-  eAns=new Array(cEsay.length).fill('');
-  done=false;
-  cheatCount=0;
-  lastCheatTime=0;
+  if(btn){
+    btn.disabled = true;
+    btn.innerHTML = '<span class="btn-spinner"></span> Memvalidasi PIN...';
+  }
+  pinInput.disabled = true;
+
+  try {
+    await syncPinsFromSheet(false);
+  } catch(e) {
+  } finally {
+    if(btn){
+      btn.disabled = false;
+      btn.innerHTML = defaultBtnHtml;
+    }
+    pinInput.disabled = false;
+  }
+
+  const pinBenar = PIN_CONFIG[cBab];
+  if(!pinBenar || pin !== pinBenar){
+    showToast('⚠️ PIN untuk latihan bab ini salah!');
+    pinInput.select();
+    return;
+  }
+
+  sName = nm; sClass = kl;
+  cQs = pickQs(cBab);
+  cEsay = pickEsay(cBab);
+  cIdx = 0;
+  uAns = new Array(cQs.length).fill(null);
+  eAns = new Array(cEsay.length).fill('');
+  done = false;
+  cheatCount = 0;
+  lastCheatTime = 0;
   updateCheatBadge();
 
-  document.getElementById('qform').style.display='none';
-  document.getElementById('qsoal').style.display='block';
-  document.getElementById('qbab-title').textContent=BAB_NAMES[parseInt(cBab.replace('bab',''),10)]||'Latihan';
-  document.getElementById('qname-disp').textContent=sName;
-  document.getElementById('qclass-disp').textContent=sClass;
+  document.getElementById('qform').style.display = 'none';
+  document.getElementById('qsoal').style.display = 'block';
+  document.getElementById('qbab-title').textContent = BAB_NAMES[parseInt(cBab.replace('bab',''),10)] || 'Latihan';
+  document.getElementById('qname-disp').textContent = sName;
+  document.getElementById('qclass-disp').textContent = sClass;
 
   populateWatermarks();
   switchQuizTab('pg');
@@ -1140,28 +1262,194 @@ function retryQuiz(){
   document.getElementById('main').scrollTop=0;
 }
 
-// ===== BANK SOAL (PIN GATE + PREVIEW + TXT DOWNLOAD) =====
+// ===== BANK SOAL (PIN GATE + PENGATURAN PIN + PREVIEW + TXT DOWNLOAD) =====
 function updateBankSoalGate(){
   const lock=document.getElementById('bs-lock');
   const content=document.getElementById('bs-content');
   if(!lock || !content) return;
   lock.style.display=bsUnlocked?'none':'block';
   content.style.display=bsUnlocked?'block':'none';
-  if(bsUnlocked) renderBankSoal();
+  if(bsUnlocked){
+    fillPinInputs();
+    renderBankSoal();
+  }
 }
-function unlockBankSoal(){
-  const inp=document.getElementById('bsPinInput');
-  const val=inp?inp.value.trim():'';
-  if(val!==PIN_CONFIG.banksoal){showToast('⚠️ PIN Bank Soal salah!');if(inp)inp.focus();return;}
-  bsUnlocked=true;if(inp)inp.value='';
-  updateBankSoalGate();showToast('🔓 Bank Soal berhasil dibuka!');
+
+function togglePinPanel(){
+  const panel=document.getElementById('pin-manager-panel');
+  if(!panel) return;
+  const isHidden=panel.style.display==='none' || panel.style.display==='';
+  panel.style.display=isHidden?'block':'none';
+  if(isHidden) fillPinInputs();
 }
+
+function fillPinInputs(){
+  const map={
+    setPinBab1:'bab1',
+    setPinBab2:'bab2',
+    setPinBab3:'bab3',
+    setPinBab4:'bab4',
+    setPinBab5:'bab5',
+    setPinBankSoal:'banksoal'
+  };
+  Object.keys(map).forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.value=PIN_CONFIG[map[id]]||'';
+  });
+}
+
+async function savePinConfig() {
+  const inputIds = ['setPinBab1', 'setPinBab2', 'setPinBab3', 'setPinBab4', 'setPinBab5', 'setPinBankSoal'];
+  const updated = {
+    bab1: (document.getElementById('setPinBab1')?.value || '').trim(),
+    bab2: (document.getElementById('setPinBab2')?.value || '').trim(),
+    bab3: (document.getElementById('setPinBab3')?.value || '').trim(),
+    bab4: (document.getElementById('setPinBab4')?.value || '').trim(),
+    bab5: (document.getElementById('setPinBab5')?.value || '').trim(),
+    banksoal: (document.getElementById('setPinBankSoal')?.value || '').trim()
+  };
+
+  if (Object.values(updated).some(v => v.length < 3)) {
+    showToast('⚠️ Semua PIN wajib diisi minimal 3 karakter!');
+    return;
+  }
+
+  const btnSave = document.getElementById('btn-save-pin');
+  const btnReset = document.getElementById('btn-reset-pin');
+  const defaultSaveHtml = '💾 Simpan Password Baru';
+
+  if (btnSave) {
+    btnSave.disabled = true;
+    btnSave.innerHTML = '<span class="btn-spinner"></span> Menyimpan...';
+  }
+  if (btnReset) btnReset.disabled = true;
+  inputIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = true;
+  });
+
+  PIN_CONFIG = updated;
+  try {
+    localStorage.setItem('landscaping_pin_config', JSON.stringify(PIN_CONFIG));
+  } catch (e) {}
+
+  try {
+    await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'updatePins', pins: updated })
+    });
+    showToast('✅ PIN tersimpan & otomatis berlaku di semua HP siswa!');
+  } catch (err) {
+    showToast('⚠️ Tersimpan di HP ini, namun gagal kirim ke Google Sheets.');
+  } finally {
+    if (btnSave) {
+      btnSave.disabled = false;
+      btnSave.innerHTML = defaultSaveHtml;
+    }
+    if (btnReset) btnReset.disabled = false;
+    inputIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = false;
+    });
+  }
+}
+
+async function resetPinConfig() {
+  const inputIds = ['setPinBab1', 'setPinBab2', 'setPinBab3', 'setPinBab4', 'setPinBab5', 'setPinBankSoal'];
+  const btnSave = document.getElementById('btn-save-pin');
+  const btnReset = document.getElementById('btn-reset-pin');
+  const defaultResetHtml = '🔄 Reset ke Password Default';
+
+  if (btnReset) {
+    btnReset.disabled = true;
+    btnReset.innerHTML = '<span class="btn-spinner" style="border-color:rgba(21,128,61,.3);border-top-color:#15803d;"></span> Mereset...';
+  }
+  if (btnSave) btnSave.disabled = true;
+  inputIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = true;
+  });
+
+  PIN_CONFIG = { ...DEFAULT_PIN_CONFIG };
+  try {
+    localStorage.removeItem('landscaping_pin_config');
+  } catch (e) {}
+  fillPinInputs();
+
+  try {
+    await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'updatePins', pins: PIN_CONFIG })
+    });
+    showToast('🔄 Semua PIN dikembalikan ke default di Google Sheets.');
+  } catch (err) {
+    showToast('🔄 PIN lokal direset ke default.');
+  } finally {
+    if (btnReset) {
+      btnReset.disabled = false;
+      btnReset.innerHTML = defaultResetHtml;
+    }
+    if (btnSave) btnSave.disabled = false;
+    inputIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = false;
+    });
+  }
+}
+
+async function unlockBankSoal(){
+  const inp = document.getElementById('bsPinInput');
+  const btn = document.getElementById('btn-unlock-bs');
+  const defaultBtnHtml = '🔓 Buka Bank Soal';
+  const val = inp ? inp.value.trim() : '';
+
+  if(!val){
+    showToast('⚠️ Mohon masukkan PIN Bank Soal!');
+    if(inp) inp.focus();
+    return;
+  }
+
+  if(btn){
+    btn.disabled = true;
+    btn.innerHTML = '<span class="btn-spinner"></span> Memvalidasi PIN...';
+  }
+  if(inp) inp.disabled = true;
+
+  try {
+    await syncPinsFromSheet(false);
+  } catch(e) {
+  } finally {
+    if(btn){
+      btn.disabled = false;
+      btn.innerHTML = defaultBtnHtml;
+    }
+    if(inp) inp.disabled = false;
+  }
+
+  if(val !== PIN_CONFIG.banksoal){
+    showToast('⚠️ PIN Bank Soal salah!');
+    if(inp) inp.select();
+    return;
+  }
+
+  bsUnlocked = true;
+  if(inp) inp.value = '';
+  updateBankSoalGate();
+  showToast('🔓 Bank Soal berhasil dibuka!');
+}
+
 function lockBankSoal(silent){
   bsUnlocked=false;
   const inp=document.getElementById('bsPinInput');if(inp)inp.value='';
+  const panel=document.getElementById('pin-manager-panel');if(panel)panel.style.display='none';
   updateBankSoalGate();
   if(!silent) showToast('🔒 Bank Soal dikunci kembali.');
 }
+
 function setBsBab(val){
   bsBab=val;
   document.querySelectorAll('#bs-bab-filters .fchip').forEach(b=>b.classList.toggle('active',b.dataset.bab===val));
