@@ -165,8 +165,8 @@ body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-heigh
 .pa .pj{margin-top:5px;font-style:italic;color:var(--gray500)}
 .fg{margin-bottom:14px}
 .fg label{display:block;font-size:.8rem;font-weight:700;color:var(--gray700);margin-bottom:5px}
-.fg input{width:100%;padding:10px 13px;border:2px solid var(--gray200);border-radius:var(--r1);font-family:var(--fb);font-size:.88rem;color:var(--gray800);transition:border-color .2s;background:white}
-.fg input:focus{outline:none;border-color:var(--g400);box-shadow:0 0 0 3px rgba(74,222,128,.15)}
+.fg input, .fg select{width:100%;padding:10px 13px;border:2px solid var(--gray200);border-radius:var(--r1);font-family:var(--fb);font-size:.88rem;color:var(--gray800);transition:border-color .2s;background:white}
+.fg input:focus, .fg select:focus{outline:none;border-color:var(--g400);box-shadow:0 0 0 3px rgba(74,222,128,.15)}
 .sfc{background:linear-gradient(135deg,var(--g50),var(--cream));border:1px solid var(--g200);border-radius:var(--r3);padding:22px;margin-bottom:22px}
 .sfc h3{font-family:var(--fd);font-size:.97rem;color:var(--g800);margin-bottom:13px;display:flex;align-items:center;gap:8px}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
@@ -605,14 +605,24 @@ body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-heigh
 <!-- QUIZ PAGE -->
 <div id="page-quiz" class="page">
 <div class="qc">
-  <div id="qform">
-    <div class="sh"><div class="ln"></div><div><h2 id="qform-title">Latihan Soal</h2><p>Isi identitas Anda dan PIN khusus bab sebelum memulai</p></div></div>
-    <div class="tb"><strong>🛡️ Aturan Anti-Curang:</strong> Setelah mulai, dilarang membuka layar/aplikasi lain di HP. Setiap terjadi <strong>2 kali kecurangan</strong>, soal otomatis direset ke <strong>nomor 1</strong>. Soal dilindungi instruksi anti-AI untuk screenshot/foto.</div>
-    <div class="sfc">
+ <div class="sfc">
       <h3>👤 Identitas Siswa</h3>
-      <div class="fg"><label>Nama Lengkap</label><input type="text" id="inNama" placeholder="Masukkan nama lengkap..." autocomplete="off"></div>
-      <div class="fg"><label>Kelas</label><input type="text" id="inKelas" placeholder="Contoh: XI DPIB A" autocomplete="off"></div>
-      <div class="fg"><label>PIN Latihan Bab</label><input type="password" id="inPin" placeholder="Masukkan PIN khusus bab dari guru..." autocomplete="off" onkeydown="if(event.key==='Enter')startQuiz()"></div>
+      <div class="fg">
+        <label>Kelas</label>
+        <select id="inKelas" onchange="onKelasChange()">
+          <option value="">⏳ Memuat daftar kelas...</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Nama Lengkap</label>
+        <select id="inNama" disabled>
+          <option value="">-- Pilih Kelas terlebih dahulu --</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>PIN Latihan Bab</label>
+        <input type="password" id="inPin" placeholder="Masukkan PIN khusus bab dari guru..." autocomplete="off" onkeydown="if(event.key==='Enter')startQuiz()">
+      </div>
     </div>
     <button id="btn-start-quiz" class="btn btn-p" onclick="startQuiz()" style="width:100%;justify-content:center;font-size:.97rem;padding:13px;">🚀 Mulai Latihan Soal (25 PG + 10 Esay)</button>
   </div>
@@ -736,6 +746,52 @@ async function syncPinsFromSheet(showNotif = false) {
 
 window.addEventListener('load', () => {
   syncPinsFromSheet(false);
+  let DATA_SISWA = {};
+
+async function loadDataSiswa() {
+  const selKelas = document.getElementById('inKelas');
+  const selNama = document.getElementById('inNama');
+  if (!selKelas || !selNama) return;
+
+  try {
+    const res = await fetch(`${GAS_URL}?action=getSiswa&t=${Date.now()}`);
+    if (!res.ok) throw new Error('Network error');
+    const json = await res.json();
+
+    if (json && json.status === 'ok' && json.data) {
+      DATA_SISWA = json.data;
+      const kelasList = Object.keys(DATA_SISWA).sort();
+
+      selKelas.innerHTML = '<option value="">-- Pilih Kelas --</option>' +
+        kelasList.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+      selNama.innerHTML = '<option value="">-- Pilih Kelas terlebih dahulu --</option>';
+      selNama.disabled = true;
+    } else {
+      throw new Error('Format data tidak valid');
+    }
+  } catch (err) {
+    selKelas.innerHTML = '<option value="">⚠️ Gagal memuat kelas (refresh halaman)</option>';
+  }
+}
+
+function onKelasChange() {
+  const kelas = document.getElementById('inKelas').value;
+  const selNama = document.getElementById('inNama');
+
+  if (!kelas || !DATA_SISWA[kelas]) {
+    selNama.innerHTML = '<option value="">-- Pilih Kelas terlebih dahulu --</option>';
+    selNama.disabled = true;
+    return;
+  }
+
+  selNama.disabled = false;
+  selNama.innerHTML = '<option value="">-- Pilih Nama Lengkap --</option>' +
+    DATA_SISWA[kelas].map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+}
+
+window.addEventListener('load', () => {
+  loadDataSiswa();
+});
 });
 
 const BAB_NAMES={
