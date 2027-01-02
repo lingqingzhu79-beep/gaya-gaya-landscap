@@ -263,7 +263,21 @@ body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-heigh
     <button class="btn btn-p" onclick="closeCheatModal()">Saya Mengerti, Lanjutkan</button>
   </div>
 </div>
-
+<!-- MODAL PIN DASHBOARD GURU -->
+<div class="modal-bg" id="dashPinModal">
+  <div class="modal-box">
+    <span class="modal-ico">🔐</span>
+    <h3 style="color:var(--g800);">Akses Dashboard Guru</h3>
+    <p>Masukkan <strong>PIN Bank Soal</strong> untuk membuka rekap nilai di tab baru.</p>
+    <div class="fg" style="text-align:left;">
+      <input type="password" id="dashPinInput" placeholder="Masukkan PIN..." autocomplete="off" onkeydown="if(event.key==='Enter')submitDashPin()">
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-o" onclick="closeDashModal()" style="flex:1;">Batal</button>
+      <button class="btn btn-p" id="btn-open-dash" onclick="submitDashPin()" style="flex:1;">Buka</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <div id="app">
 <div id="topbar">
@@ -321,6 +335,9 @@ body{font-family:var(--fb);background:var(--g950);color:var(--gray800);min-heigh
       <div class="bcard" onclick="showPage('bab5')"><div class="num">05</div><div class="ttl">Taman Tropis & Bali</div><span class="arr">→</span></div>
     </div>
     <div class="card" style="margin-top:24px;">
+      <button class="btn btn-s" onclick="openDashModal()" style="margin-top:12px;">
+  📈 Dashboard Guru
+</button>
       <div class="ct"><div class="ic-c">🏆</div>Kompetensi Keahlian DPIB</div>
       <p style="font-size:.88rem;color:var(--gray600);line-height:1.7;">Materi ini membekali peserta didik dengan kemampuan mengenali karakteristik, filosofi, dan estetika perancangan taman dari berbagai belahan dunia untuk diaplikasikan ke dalam pemodelan desain.</p>
     </div>
@@ -1585,7 +1602,56 @@ function lockBankSoal(silent){
   updateBankSoalGate();
   if(!silent) showToast('🔒 Bank Soal dikunci kembali.');
 }
+function openDashModal() {
+  const modal = document.getElementById('dashPinModal');
+  const inp = document.getElementById('dashPinInput');
+  if (!modal || !inp) return;
+  inp.value = '';
+  modal.classList.add('show');
+  setTimeout(() => inp.focus(), 100);
+}
 
+function closeDashModal() {
+  const modal = document.getElementById('dashPinModal');
+  if (modal) modal.classList.remove('show');
+}
+
+async function submitDashPin() {
+  const inp = document.getElementById('dashPinInput');
+  const btn = document.getElementById('btn-open-dash');
+  const val = inp ? inp.value.trim() : '';
+
+  if (!val) {
+    showToast('⚠️ Masukkan PIN terlebih dahulu!');
+    if (inp) inp.focus();
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="btn-spinner"></span> Cek...';
+  }
+  if (inp) inp.disabled = true;
+
+  try {
+    await syncPinsFromSheet(false);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Buka';
+    }
+    if (inp) inp.disabled = false;
+  }
+
+  if (val !== PIN_CONFIG.banksoal) {
+    showToast('⚠️ PIN salah!');
+    if (inp) inp.select();
+    return;
+  }
+
+  closeDashModal();
+  window.open(GAS_URL, '_blank', 'noopener,noreferrer');
+}
 function setBsBab(val){
   bsBab=val;
   document.querySelectorAll('#bs-bab-filters .fchip').forEach(b=>b.classList.toggle('active',b.dataset.bab===val));
